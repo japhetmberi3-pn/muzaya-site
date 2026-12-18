@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MUZAYA — site officiel
 
-## Getting Started
+Site institutionnel et commercial de MUZAYA (Next.js 16, TypeScript, Tailwind CSS 4, Motion).
+**Innover • Connecter • Développer**
 
-First, run the development server:
+## Démarrer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # puis renseigner les valeurs
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Back-office : http://localhost:3000/admin
+En développement, sans `ADMIN_EMAIL`, le premier compte est `admin@muzaya.com` / `muzaya-admin`.
+Il est créé à la première connexion. En production, `SESSION_SECRET`, `ADMIN_EMAIL` et `ADMIN_PASSWORD` sont obligatoires.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages publiques
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Contenu |
+|---|---|
+| `/` | Hero, expertises, solutions, pourquoi MUZAYA, à propos, réalisations, actualités, partenariats, contact |
+| `/services` | Les 7 domaines d'expertise |
+| `/devops` | Pôle DevOps, Cloud & Infrastructure et ses 4 offres |
+| `/solutions`, `/solutions/[slug]` | ZAYOMA MALL, PharmaConnect, AKI-MUZA, avec leur statut réel |
+| `/realisations`, `/realisations/[slug]` | Portfolio filtrable par catégorie |
+| `/catalogue-api`, `/catalogue-api/[slug]` | API commercialisées (vide tant qu'aucune n'existe) |
+| `/a-propos` | Histoire, vision, mission, valeurs, équipe (profils validés uniquement) |
+| `/actualites`, `/actualites/[slug]` | Articles : catégories, tags, SEO, partage, articles associés |
+| `/demarrer-un-projet` | Formulaire de projet : référence MZ-AAAA-NNNN, e-mail au client et à l'équipe |
+| `/contact` | Contact, demande commerciale ou partenariat, WhatsApp si configuré |
+| `/mentions-legales`, `/confidentialite` | Pages légales (à compléter) |
 
-## Learn More
+SEO : `sitemap.xml`, `robots.txt`, métadonnées par page, Open Graph, JSON-LD (Organization, Article).
 
-To learn more about Next.js, take a look at the following resources:
+## Back-office (`/admin`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Rôles** : administrateur, responsable commercial, responsable communication, éditeur de contenu.
+- **Commercial** : demandes de projet (statut, affectation, notes internes, pièce jointe) et messages de contact.
+- **Contenu** : actualités, textes des pages et images.
+- **Produits** : solutions (statut, lien, captures), réalisations (publier ou dépublier) et catalogue API.
+- **Administration** : utilisateurs, journal des événements et sauvegardes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Sécurité
 
-## Deploy on Vercel
+- Champ piège, délai minimal et limitation de débit sur les formulaires.
+- Validation Zod.
+- Contrôle d'origine sur les envois.
+- Session HMAC httpOnly.
+- Mots de passe hachés avec scrypt.
+- Blocage après 5 échecs de connexion.
+- En-têtes de sécurité (HSTS, X-Frame-Options…).
+- `/admin` marqué noindex.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Données
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`lib/db.ts` stocke tout dans `data/db.json`. Le fichier est créé automatiquement à partir de `lib/seed.ts`.
+Les pièces jointes vont dans `data/uploads` et les images dans `data/media`.
+Ce stockage convient au développement et à un VPS (`npm run build && npm start`, ou Docker).
+**Sur Vercel, le disque est éphémère** : il faut remplacer `lib/db.ts` par MySQL ou par l'API Laravel (`mon-backend`).
+Les fonctions exportées gardent les mêmes signatures.
+
+E-mails : SMTP via les variables `SMTP_*`. Sans SMTP, ils sont écrits dans `data/outbox.log`.
+
+## À compléter avant la mise en ligne
+
+- `lib/site.ts` : téléphone, WhatsApp, adresse du siège, réseaux sociaux.
+- Mentions légales : forme juridique, RCCM, NIU, directeur de la publication.
+- Équipe dans `app/(site)/a-propos/page.tsx`, avec uniquement des profils validés.
+- Captures d'écran des solutions, via Back-office › Images.
+# muzaya-site
