@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { site } from "@/lib/site";
+import { Container, PageHero } from "@/components/site/ui";
+
+export const metadata: Metadata = { title: "Mentions légales", alternates: { canonical: "/mentions-legales" } };
+
+export default function LegalPage() {
+  return (
+    <>
+      <PageHero eyebrow="Informations légales" title="Mentions légales" />
+      <Container className="max-w-3xl py-16">
+        <div className="prose-muzaya rounded-3xl bg-white p-8 shadow-soft sm:p-12">
+          <h2>Éditeur du site</h2>
+          <p>
+            MUZAYA — {site.contact.address || site.contact.city}
+            <br />
+            Forme juridique, capital, numéro RCCM et NIU : <em>à compléter lors de la validation officielle.</em>
+            <br />
+            Contact : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          </p>
+          <h2>Directeur de la publication</h2>
+          <p>
+            <em>À compléter.</em>
+          </p>
+          <h2>Hébergement</h2>
+          <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.</p>
+          <h2>Propriété intellectuelle</h2>
+          <p>
+            L&apos;ensemble des contenus de ce site (textes, logos, visuels, marques ZAYOMA MALL, PharmaConnect et AKI-MUZA) est la propriété de MUZAYA. Toute reproduction sans autorisation écrite est interdite.
+          </p>
+          <h2>Responsabilité</h2>
+          <p>MUZAYA s&apos;efforce d&apos;assurer l&apos;exactitude des informations publiées, sans pouvoir garantir l&apos;absence d&apos;erreur. Les liens vers des sites tiers n&apos;engagent pas MUZAYA.</p>
+        </div>
+      </Container>
+    </>
+  );
+}

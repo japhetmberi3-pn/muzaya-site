@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Charte MUZAYA — trois couleurs officielles et leurs nuances */
+@theme {
+  --color-night: #142238;
+  --color-night-900: #0d1727;
+  --color-night-700: #1f3150;
+  --color-night-500: #3a4c6b;
+  --color-emerald: #278f76;
+  --color-emerald-700: #1e705c;
+  --color-emerald-300: #6fbfaa;
+  --color-emerald-100: #dcefe9;
+  --color-ivory: #f5f3ee;
+  --color-ivory-200: #ece8df;
+  --color-ivory-50: #fbfaf7;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(20 34 56 / 0.04), 0 8px 24px -12px rgb(20 34 56 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(20 34 56 / 0.05), 0 20px 40px -20px rgb(20 34 56 / 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-night);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-emerald);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-emerald);
+  outline-offset: 2px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(245 243 238 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(245 243 238 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgb(20 34 56 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 34 56 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.prose-muzaya p {
+  margin: 0 0 1.1em;
+  line-height: 1.75;
+}
+.prose-muzaya h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1.8em 0 0.6em;
+}
+.prose-muzaya h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 1.5em 0 0.5em;
+}
+.prose-muzaya ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  margin: 0 0 1.1em;
+}
+.prose-muzaya li {
+  margin: 0.3em 0;
+}
+.prose-muzaya a {
+  color: var(--color-emerald);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

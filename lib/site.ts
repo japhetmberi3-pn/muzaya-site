@@ -1,0 +1,61 @@
+// Informations institutionnelles. Les champs vides ne sont pas affichés :
+// renseignez-les uniquement lorsqu'ils sont officiellement validés.
+export const site = {
+  name: "MUZAYA",
+  signature: "Innover • Connecter • Développer",
+  slogan: "Construire aujourd'hui les solutions numériques de demain.",
+  description:
+    "MUZAYA conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  locale: "fr_FR",
+  country: "Congo-Brazzaville",
+  contact: {
+    email: "contact@muzaya.com",
+    phone: "", // ex. "+242 06 000 00 00"
+    whatsapp: "", // numéro international sans "+", ex. "242060000000"
+    address: "", // adresse du siège, lorsqu'elle sera officielle
+    city: "Brazzaville, Congo",
+  },
+  social: [
+    // { label: "LinkedIn", href: "https://www.linkedin.com/company/muzaya" },
+  ] as { label: string; href: string }[],
+};
+
+export const mainNav = [
+  { label: "Accueil", href: "/" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Services", href: "/services" },
+  { label: "À propos", href: "/a-propos" },
+  { label: "Réalisations", href: "/realisations" },
+  { label: "Actualités", href: "/actualites" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const projectTypes = [
+  "Application web",
+  "Application mobile",
+  "Site vitrine",
+  "Site e-commerce",
+  "Logiciel sur mesure",
+  "API et intégration",
+  "Infrastructure et DevOps",
+  "Conseil informatique",
+  "Autre demande",
+] as const;
+
+export const budgets = [
+  "Non défini",
+  "Moins de 1 000 000 FCFA",
+  "1 000 000 – 5 000 000 FCFA",
+  "5 000 000 – 15 000 000 FCFA",
+  "Plus de 15 000 000 FCFA",
+] as const;
+
+export const delays = [
+  "Dès que possible",
+  "Moins de 1 mois",
+  "1 à 3 mois",
+  "3 à 6 mois",
+  "Plus de 6 mois",
+  "Flexible",
+] as const;
