@@ -23,7 +23,7 @@ export default async function ApiCatalogPage() {
                 <Icon name="clock" className="size-3.5" /> Catalogue en préparation
               </span>
               <h2 className="mt-5 text-2xl font-bold">Nos premières API publiques arrivent</h2>
-              <p className="mt-4 leading-relaxed text-night/70">
+              <p className="mt-4 leading-relaxed text-ink/80">
                 Aucune API n&apos;est encore ouverte au public. Ce catalogue s&apos;enrichira au fil de nos lancements. Chaque API y sera présentée avec sa description, ses fonctionnalités, ses cas d&apos;utilisation, ses conditions d&apos;accès, sa documentation technique, ses tarifs et sa procédure de demande d&apos;accès.
               </p>
               <ButtonLink href="/contact?objet=commercial" className="mt-8">
@@ -47,7 +47,7 @@ export default async function ApiCatalogPage() {
               <Link key={a.slug} href={`/catalogue-api/${a.slug}`} className="group rounded-3xl bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
                 <Icon name="api" className="size-7 text-emerald" />
                 <h2 className="mt-5 text-xl font-bold">{a.name}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-night/65">{a.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/75">{a.description}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
                   Documentation et accès <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>

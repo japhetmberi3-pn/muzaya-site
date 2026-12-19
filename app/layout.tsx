@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
+import Script from "next/script";
 import { site } from "@/lib/site";
+import { introScript } from "@/lib/intro";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -37,12 +39,21 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#142238", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1F3A7A", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${inter.variable} ${manrope.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        {/* Sans JavaScript, les apparitions animées ne se déclenchent pas : on affiche tout. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important;filter:none!important}.intro{display:none!important}`}</style>
+        </noscript>
+        {children}
+        <Script id="mz-intro" strategy="beforeInteractive">
+          {introScript}
+        </Script>
+      </body>
     </html>
   );
 }

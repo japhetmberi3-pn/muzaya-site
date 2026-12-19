@@ -20,7 +20,7 @@ export function PortfolioGrid({ items }: { items: Realisation[] }) {
             role="tab"
             aria-selected={filter === t.key}
             onClick={() => setFilter(t.key)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${filter === t.key ? "bg-night text-ivory" : "bg-white text-night/70 shadow-soft hover:text-night"}`}
+            className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${filter === t.key ? "bg-night text-ivory" : "bg-white text-ink/80 shadow-soft hover:text-night"}`}
           >
             {t.label}
           </button>
@@ -32,16 +32,16 @@ export function PortfolioGrid({ items }: { items: Realisation[] }) {
             <motion.div key={r.slug} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }}>
               <Link href={`/realisations/${r.slug}`} className="group flex h-full flex-col rounded-3xl bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
                 <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="text-night/50">{r.sector}</span>
+                  <span className="text-ink/60">{r.sector}</span>
                   <span className={`rounded-full px-2.5 py-1 ${r.status === "livre" ? "bg-emerald text-white" : "bg-emerald/10 text-emerald-700"}`}>
                     {r.status === "livre" ? "Livré" : "En cours de développement"}
                   </span>
                 </div>
                 <h3 className="mt-5 text-xl font-bold">{r.name}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-night/65">{r.summary}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/75">{r.summary}</p>
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {r.technologies.map((t) => (
-                    <span key={t} className="rounded-md bg-ivory px-2 py-1 text-xs text-night/70">
+                    <span key={t} className="rounded-md bg-ivory px-2 py-1 text-xs text-ink/80">
                       {t}
                     </span>
                   ))}
@@ -54,7 +54,7 @@ export function PortfolioGrid({ items }: { items: Realisation[] }) {
           ))}
         </AnimatePresence>
       </motion.div>
-      {shown.length === 0 && <p className="mt-10 rounded-3xl bg-white p-10 text-center text-night/60 shadow-soft">Aucune réalisation publiée dans cette catégorie pour le moment.</p>}
+      {shown.length === 0 && <p className="mt-10 rounded-3xl bg-white p-10 text-center text-ink/70 shadow-soft">Aucune réalisation publiée dans cette catégorie pour le moment.</p>}
     </>
   );
 }

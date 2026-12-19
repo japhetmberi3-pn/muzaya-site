@@ -29,7 +29,7 @@ export default async function SolutionsPage() {
         </div>
         <div className="mt-16 rounded-3xl bg-white p-8 text-center shadow-soft sm:p-12">
           <h2 className="text-2xl font-bold">Une solution sur mesure pour votre organisation ?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-night/65">Nous concevons aussi des plateformes et logiciels dédiés à vos processus.</p>
+          <p className="mx-auto mt-3 max-w-xl text-ink/75">Nous concevons aussi des plateformes et logiciels dédiés à vos processus.</p>
           <ButtonLink href="/demarrer-un-projet" className="mt-6">
             Démarrer un projet
           </ButtonLink>

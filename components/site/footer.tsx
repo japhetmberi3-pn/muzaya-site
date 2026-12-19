@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { mainNav, site } from "@/lib/site";
-import { services } from "@/lib/content";
+import { serviceHref, services } from "@/lib/content";
 import { Container, Logo } from "./ui";
 import { Icon } from "./icons";
 import { CurrentYear } from "./current-year";
@@ -42,7 +42,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-ivory/60">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link className="hover:text-ivory" href={s.slug === "cloud-devops" ? "/devops" : `/services#${s.slug}`}>
+                <Link className="hover:text-ivory" href={serviceHref(s.slug)}>
                   {s.title.replace("Développement d'", "").replace(/^./, (c) => c.toUpperCase())}
                 </Link>
               </li>
@@ -86,7 +86,7 @@ export function Footer() {
         </div>
       </Container>
       <div aria-hidden="true" className="pointer-events-none relative select-none overflow-hidden">
-        <p className="-mb-[0.2em] text-center font-display text-[22vw] font-extrabold leading-none tracking-[0.06em] text-transparent [-webkit-text-stroke:1px_rgb(245_243_238/0.08)] lg:text-[17rem]">
+        <p className="-mb-[0.18em] bg-gradient-to-b from-emerald-300/50 via-emerald/20 to-transparent bg-clip-text text-center font-display text-[22vw] font-extrabold leading-none tracking-[0.06em] text-transparent lg:text-[17rem]">
           MUZAYA
         </p>
       </div>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticle, getArticles } from "@/lib/data";
 import { site } from "@/lib/site";
 import { Icon } from "@/components/site/icons";
-import { Container } from "@/components/site/ui";
+import { Container, PageShell } from "@/components/site/ui";
 import { ArticleBody } from "@/components/site/article-body";
 import { ArticleCard, categoryLabel, formatDate } from "@/components/site/cards";
 import { ShareLinks } from "@/components/site/share";
@@ -28,7 +29,16 @@ export async function generateMetadata({ params }: PageProps<"/actualites/[slug]
   };
 }
 
-export default async function ArticlePage({ params }: PageProps<"/actualites/[slug]">) {
+/** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */
+export default function ArticlePage({ params }: PageProps<"/actualites/[slug]">) {
+  return (
+    <Suspense fallback={<PageShell />}>
+      <ArticlePageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ArticlePageContent({ params }: { params: PageProps<"/actualites/[slug]">["params"] }) {
   const { slug } = await params;
   const [a, all] = await Promise.all([getArticle(slug), getArticles()]);
   if (!a) notFound();
@@ -70,7 +80,7 @@ export default async function ArticlePage({ params }: PageProps<"/actualites/[sl
         <div className="mt-12 flex flex-col gap-6 border-t border-night/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {a.tags.map((t) => (
-              <span key={t} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-night/70 shadow-soft">
+              <span key={t} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-ink/80 shadow-soft">
                 #{t}
               </span>
             ))}

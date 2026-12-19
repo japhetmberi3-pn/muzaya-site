@@ -9,9 +9,9 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
   ];
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-sm font-medium text-night/60">Partager :</span>
+      <span className="mr-1 text-sm font-medium text-ink/70">Partager :</span>
       {links.map((l) => (
-        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-night/15 px-3.5 py-1.5 text-sm text-night/75 transition hover:border-emerald hover:text-emerald">
+        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-night/15 px-3.5 py-1.5 text-sm text-ink/85 transition hover:border-emerald hover:text-emerald">
           {l.label}
         </a>
       ))}

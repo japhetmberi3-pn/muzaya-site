@@ -51,7 +51,7 @@ export function Header() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                solid ? "text-night/75 hover:text-night" : "text-ivory/75 hover:text-ivory"
+                solid ? "text-ink/85 hover:text-night" : "text-ivory/75 hover:text-ivory"
               } ${isActive(item.href) ? (solid ? "!text-night" : "!text-ivory") : ""}`}
             >
               {item.label}

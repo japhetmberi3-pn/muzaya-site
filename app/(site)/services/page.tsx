@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { services } from "@/lib/content";
+import { serviceHref, services } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
 import { ButtonLink, CheckList, Container, PageHero } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
@@ -22,7 +22,7 @@ export default function ServicesPage() {
       >
         <nav aria-label="Expertises" className="mt-10 flex flex-wrap gap-2">
           {services.map((s) => (
-            <Link key={s.slug} href={s.slug === "cloud-devops" ? "/devops" : `#${s.slug}`} className="rounded-full border border-ivory/15 px-4 py-2 text-sm text-ivory/80 hover:border-emerald-300 hover:text-ivory">
+            <Link key={s.slug} href={serviceHref(s.slug)} className="rounded-full border border-ivory/15 px-4 py-2 text-sm text-ivory/80 hover:border-emerald-300 hover:text-ivory">
               {s.title}
             </Link>
           ))}
@@ -39,10 +39,10 @@ export default function ServicesPage() {
                   <Icon name={s.icon} className="size-7" />
                 </span>
                 <h2 className="mt-6 text-2xl font-bold sm:text-3xl">{s.title}</h2>
-                <p className="mt-4 leading-relaxed text-night/70">{s.intro}</p>
+                <p className="mt-4 leading-relaxed text-ink/80">{s.intro}</p>
                 {s.technologies && (
                   <div className="mt-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-night/50">Technologies</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/60">Technologies</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {s.technologies.map((t) => (
                         <span key={t} className="rounded-lg bg-ivory px-3 py-1.5 text-sm font-medium">
@@ -53,7 +53,12 @@ export default function ServicesPage() {
                   </div>
                 )}
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <ButtonLink href="/demarrer-un-projet">Démarrer un projet</ButtonLink>
+                  <ButtonLink href={serviceHref(s.slug)}>
+                    Découvrir ce service <Icon name="arrow" className="size-4" />
+                  </ButtonLink>
+                  <ButtonLink href="/demarrer-un-projet" variant="ghost">
+                    Démarrer un projet
+                  </ButtonLink>
                   {s.slug === "cloud-devops" && (
                     <ButtonLink href="/devops" variant="ghost">
                       Pôle DevOps <Icon name="arrow" className="size-4" />

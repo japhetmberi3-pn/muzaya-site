@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getRealisations } from "@/lib/data";
-import { Container, PageHero } from "@/components/site/ui";
+import { Container, PageHero, SectionHeading } from "@/components/site/ui";
+import { ExperienceSection } from "@/components/site/experience";
 import { PortfolioGrid } from "@/components/site/portfolio";
 
 export const metadata: Metadata = {
@@ -16,10 +17,16 @@ export default async function RealisationsPage() {
       <PageHero
         eyebrow="Portfolio"
         title="Nos réalisations"
-        text="Produits MUZAYA et projets clients (publiés avec leur autorisation). Chaque fiche indique le statut réel du projet."
+        text="Des plateformes complètes déjà construites dans plusieurs domaines, et nos propres produits en cours. Chaque fiche indique le statut réel du projet."
       />
       <Container className="py-16 sm:py-24">
-        <PortfolioGrid items={items} />
+        <ExperienceSection heading={false} />
+      </Container>
+      <Container className="pb-16 sm:pb-24">
+        <SectionHeading eyebrow="Nos produits" title="Les projets MUZAYA en détail" />
+        <div className="mt-10">
+          <PortfolioGrid items={items} />
+        </div>
       </Container>
     </>
   );

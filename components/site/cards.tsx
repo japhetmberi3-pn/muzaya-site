@@ -21,7 +21,7 @@ export function SolutionCard({ s, dark = false }: { s: Solution; dark?: boolean 
       </div>
       <h3 className={`mt-6 text-xl font-bold ${dark ? "text-ivory" : "text-night"}`}>{s.name}</h3>
       <p className={`mt-1 text-sm font-medium ${dark ? "text-emerald-300" : "text-emerald"}`}>{s.tagline}</p>
-      <p className={`mt-4 flex-1 text-sm leading-relaxed ${dark ? "text-ivory/65" : "text-night/65"}`}>{s.summary}</p>
+      <p className={`mt-4 flex-1 text-sm leading-relaxed ${dark ? "text-ivory/65" : "text-ink/75"}`}>{s.summary}</p>
       <span className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${dark ? "text-ivory" : "text-night"}`}>
         Voir la fiche
         <Icon name="arrow" className="size-4 transition-transform group-hover:translate-x-1" />
@@ -49,11 +49,11 @@ export function ArticleCard({ a }: { a: Article }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-medium text-night/50">
+        <p className="text-xs font-medium text-ink/60">
           {categoryLabel(a.category)} · {formatDate(a.publishedAt)}
         </p>
         <h3 className="mt-2 text-lg font-bold leading-snug group-hover:text-emerald">{a.title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-night/65">{a.excerpt}</p>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/75">{a.excerpt}</p>
       </div>
     </Link>
   );

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getApi, getApis } from "@/lib/data";
 import { Icon } from "@/components/site/icons";
-import { ButtonLink, CheckList, Container, Eyebrow, PageHero } from "@/components/site/ui";
+import { ButtonLink, CheckList, Container, Eyebrow, PageHero, PageShell } from "@/components/site/ui";
 
 export async function generateStaticParams() {
   const apis = await getApis();
@@ -15,7 +16,16 @@ export async function generateMetadata({ params }: PageProps<"/catalogue-api/[sl
   return a ? { title: `${a.name} — API`, description: a.description, alternates: { canonical: `/catalogue-api/${a.slug}` } } : {};
 }
 
-export default async function ApiPage({ params }: PageProps<"/catalogue-api/[slug]">) {
+/** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */
+export default function ApiPage({ params }: PageProps<"/catalogue-api/[slug]">) {
+  return (
+    <Suspense fallback={<PageShell />}>
+      <ApiPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ApiPageContent({ params }: { params: PageProps<"/catalogue-api/[slug]">["params"] }) {
   const a = await getApi((await params).slug);
   if (!a) notFound();
   return (
@@ -32,11 +42,11 @@ export default async function ApiPage({ params }: PageProps<"/catalogue-api/[slu
         </div>
         <div className="rounded-3xl bg-white p-8 shadow-soft">
           <Eyebrow>Conditions d&apos;accès</Eyebrow>
-          <p className="leading-relaxed text-night/75">{a.access}</p>
+          <p className="leading-relaxed text-ink/85">{a.access}</p>
         </div>
         <div className="rounded-3xl bg-white p-8 shadow-soft">
           <Eyebrow>Tarifs</Eyebrow>
-          <p className="leading-relaxed text-night/75">{a.pricing}</p>
+          <p className="leading-relaxed text-ink/85">{a.pricing}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:col-span-2">
           {a.docsUrl && (

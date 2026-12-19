@@ -33,7 +33,7 @@ export default function ContactPage() {
                   <Icon name={ch.icon} className="size-5" />
                 </span>
                 <span>
-                  <span className="block text-xs font-medium uppercase tracking-[0.14em] text-night/50">{ch.label}</span>
+                  <span className="block text-xs font-medium uppercase tracking-[0.14em] text-ink/60">{ch.label}</span>
                   <span className="mt-0.5 block font-semibold">{ch.value}</span>
                 </span>
               </>

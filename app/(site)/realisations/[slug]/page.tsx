@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRealisation, getRealisations } from "@/lib/data";
 import { portfolioCategories } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
-import { ButtonLink, Container, Eyebrow, ScreenshotPlaceholder } from "@/components/site/ui";
+import { ButtonLink, Container, Eyebrow, PageShell, ScreenshotPlaceholder } from "@/components/site/ui";
 
 export async function generateStaticParams() {
   return (await getRealisations()).map((r) => ({ slug: r.slug }));
@@ -17,7 +18,16 @@ export async function generateMetadata({ params }: PageProps<"/realisations/[slu
   return { title: `${r.name} — Réalisation`, description: r.summary, alternates: { canonical: `/realisations/${r.slug}` } };
 }
 
-export default async function RealisationPage({ params }: PageProps<"/realisations/[slug]">) {
+/** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */
+export default function RealisationPage({ params }: PageProps<"/realisations/[slug]">) {
+  return (
+    <Suspense fallback={<PageShell />}>
+      <RealisationPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function RealisationPageContent({ params }: { params: PageProps<"/realisations/[slug]">["params"] }) {
   const r = await getRealisation((await params).slug);
   if (!r) notFound();
   const facts = [
@@ -48,11 +58,11 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
       <Container className="grid gap-6 py-16 sm:py-24 lg:grid-cols-2">
         <div className="rounded-3xl bg-white p-8 shadow-soft">
           <Eyebrow>Problématique</Eyebrow>
-          <p className="leading-relaxed text-night/80">{r.problem}</p>
+          <p className="leading-relaxed text-ink/85">{r.problem}</p>
         </div>
         <div className="rounded-3xl bg-white p-8 shadow-soft">
           <Eyebrow>Solution apportée</Eyebrow>
-          <p className="leading-relaxed text-night/80">{r.solution}</p>
+          <p className="leading-relaxed text-ink/85">{r.solution}</p>
         </div>
         <div className="rounded-3xl bg-white p-8 shadow-soft">
           <Eyebrow>Technologies</Eyebrow>
@@ -66,7 +76,7 @@ export default async function RealisationPage({ params }: PageProps<"/realisatio
         </div>
         <div className="rounded-3xl bg-white p-8 shadow-soft">
           <Eyebrow>Résultats</Eyebrow>
-          <p className="leading-relaxed text-night/80">{r.results || "Les résultats mesurables seront publiés lorsqu'ils seront disponibles."}</p>
+          <p className="leading-relaxed text-ink/85">{r.results || "Les résultats mesurables seront publiés lorsqu'ils seront disponibles."}</p>
         </div>
         <div className="lg:col-span-2">
           <Eyebrow>Captures d&apos;écran</Eyebrow>

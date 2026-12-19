@@ -1,16 +1,12 @@
 import Link from "next/link";
 import { getArticles, getRealisations, getSolutions, getTexts } from "@/lib/data";
-import { process, services, values } from "@/lib/content";
-import { site } from "@/lib/site";
+import { homeFaq, process, serviceHref, services, values } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/site/ui";
 import {
-  BrandShowcase,
   DrawLine,
   FadeIn,
-  HeroVisual,
   Magnetic,
-  Marquee,
   Parallax,
   Reveal,
   Scribble,
@@ -20,6 +16,9 @@ import {
   WordReveal,
 } from "@/components/site/motion";
 import { ArticleCard, SolutionCard } from "@/components/site/cards";
+import { ExperienceSection } from "@/components/site/experience";
+import { Faq } from "@/components/site/faq";
+import { Aurora, BrandScroll, CountUp, HeroLogo, IntroSplash, SpotCard, Spotlight } from "@/components/site/fx";
 
 const promises = [
   {
@@ -41,49 +40,43 @@ const promises = [
 
 export default async function HomePage() {
   const [texts, solutions, realisations, articles] = await Promise.all([getTexts(), getSolutions(), getRealisations(), getArticles()]);
-  const signatureWords = site.signature.split("•").map((w) => w.trim());
 
   return (
     <>
+      <IntroSplash />
+
       {/* Hero */}
-      <section className="relative overflow-hidden bg-night text-ivory">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-        <Parallax className="absolute -left-40 top-1/3" amount={80}>
-          <div className="size-[480px] rounded-full bg-emerald/15 blur-3xl" />
-        </Parallax>
-        <Parallax className="absolute -right-32 -top-20" amount={-60}>
-          <div className="size-[360px] rounded-full bg-emerald-300/10 blur-3xl" />
-        </Parallax>
-        <Container className="relative grid items-center gap-14 pb-24 pt-32 sm:pt-40 lg:grid-cols-[1.1fr_1fr] lg:pb-32">
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-night-900 text-ivory">
+        <Aurora />
+        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
+        <Spotlight />
+        <Container className="relative grid items-center gap-10 pb-24 pt-32 sm:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-28">
           <div>
-            <FadeIn>
-              <p className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-ivory/5 px-4 py-2 text-xs font-medium text-ivory/80 ring-1 ring-ivory/10 backdrop-blur">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300/70" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-300" />
-                </span>
-                Basés à Brazzaville · au service du Congo et de l&apos;Afrique
+            <FadeIn afterIntro>
+              <p className="mb-7 inline-flex items-center gap-2.5 rounded-full bg-ivory/5 py-1.5 pl-1.5 pr-4 text-xs font-medium text-ivory/85 ring-1 ring-ivory/15 backdrop-blur">
+                <span className="rounded-full bg-emerald px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Congo</span>
+                Basés à Brazzaville · au service de l&apos;Afrique
               </p>
             </FadeIn>
-            <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[64px]">
-              <WordReveal text={texts.heroTitle} delay={0.15} />
+            <h1 className="text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[76px]">
+              <WordReveal text={texts.heroTitle} delay={0.1} afterIntro highlight={["numériques", "demain"]} />
             </h1>
-            <FadeIn delay={0.6}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/70">{texts.heroText}</p>
+            <FadeIn delay={0.55} afterIntro>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-ivory/70">{texts.heroText}</p>
             </FadeIn>
-            <FadeIn delay={0.8} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <FadeIn delay={0.75} afterIntro className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Magnetic>
-                <ButtonLink href="/demarrer-un-projet">
+                <ButtonLink href="/demarrer-un-projet" className="px-7 py-4 text-base">
                   Parlons de votre projet <Icon name="arrow" className="size-4" />
                 </ButtonLink>
               </Magnetic>
               <Magnetic>
-                <ButtonLink href="/solutions" variant="outline">
+                <ButtonLink href="/solutions" variant="outline" className="px-7 py-4 text-base backdrop-blur">
                   Découvrir nos solutions
                 </ButtonLink>
               </Magnetic>
             </FadeIn>
-            <FadeIn delay={1}>
+            <FadeIn delay={0.95} afterIntro>
               <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-ivory/10 pt-8">
                 {[
                   { n: services.length, l: "expertises" },
@@ -92,31 +85,40 @@ export default async function HomePage() {
                 ].map((s) => (
                   <div key={s.l}>
                     <dt className="sr-only">{s.l}</dt>
-                    <dd className="font-display text-3xl font-extrabold text-ivory">{s.n}</dd>
+                    <dd className="text-gradient font-display text-4xl font-extrabold">
+                      <CountUp to={s.n} />
+                    </dd>
                     <dd className="mt-1 text-xs text-ivory/55">{s.l}</dd>
                   </div>
                 ))}
               </dl>
             </FadeIn>
           </div>
-          <HeroVisual />
+          <HeroLogo />
         </Container>
-      </section>
-
-      {/* Bande défilante */}
-      <section aria-label="Ce que nous faisons" className="border-b border-night/5 bg-ivory-50 py-7">
-        <Marquee items={["Applications web", "Applications mobiles", "Sites vitrines", "Logiciels sur mesure", "API", "Cloud & DevOps", "Conseil"]} />
+        {/* Indicateur de défilement */}
+        <a
+          href="#equipe"
+          aria-label="Défiler vers la suite"
+          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-ivory/40 transition hover:text-ivory/80 sm:flex"
+        >
+          Découvrir
+          <span className="flex h-9 w-5 justify-center rounded-full border border-ivory/25 pt-1.5">
+            <span className="h-2 w-0.5 animate-bounce rounded-full bg-emerald-300" />
+          </span>
+        </a>
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-emerald/60 to-transparent" />
       </section>
 
       {/* Une équipe humaine */}
-      <section className="relative py-24 sm:py-32">
+      <section id="equipe" className="relative scroll-mt-20 py-24 sm:py-32">
         <Container className="grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
           <Reveal from="right">
             <Eyebrow>Avant tout, des personnes</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight sm:text-5xl">
               Derrière chaque écran, une équipe qui <Scribble>vous ressemble</Scribble>.
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-night/70">
+            <p className="mt-6 text-lg leading-relaxed text-ink/80">
               Nous sommes une équipe d&apos;ingénieurs, de designers et de passionnés du numérique, installée à Brazzaville. Nous connaissons
               les réalités du terrain : connexion parfois capricieuse, paiement mobile, clients pressés. Alors nous construisons des outils
               simples, robustes, et qui servent vraiment.
@@ -143,7 +145,7 @@ export default async function HomePage() {
                     </span>
                     <div>
                       <h3 className="text-lg font-bold">{p.title}</h3>
-                      <p className={`mt-1.5 text-sm leading-relaxed ${i === 1 ? "text-ivory/70" : "text-night/65"}`}>{p.text}</p>
+                      <p className={`mt-1.5 text-sm leading-relaxed ${i === 1 ? "text-ivory/70" : "text-ink/75"}`}>{p.text}</p>
                     </div>
                   </div>
                 </Tilt>
@@ -171,10 +173,11 @@ export default async function HomePage() {
           <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" gap={0.07}>
             {services.map((s, i) => (
               <StaggerItem key={s.slug} className={i === 0 ? "lg:col-span-2" : ""}>
+                <SpotCard className={`h-full rounded-3xl ${i === 0 ? "glow-border" : ""}`}>
                 <Link
-                  href={s.slug === "cloud-devops" ? "/devops" : `/services#${s.slug}`}
+                  href={serviceHref(s.slug)}
                   className={`group relative flex h-full flex-col overflow-hidden rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 ${
-                    i === 0 ? "bg-night text-ivory" : "bg-white shadow-soft hover:shadow-lift"
+                    i === 0 ? "bg-night text-ivory" : "bg-white/80 shadow-soft ring-1 ring-night/5 hover:shadow-lift"
                   }`}
                 >
                   <span
@@ -189,12 +192,13 @@ export default async function HomePage() {
                     <Icon name={s.icon} className="size-6" />
                   </span>
                   <h3 className="relative mt-6 text-lg font-bold">{s.title}</h3>
-                  <p className={`relative mt-2 flex-1 text-sm leading-relaxed ${i === 0 ? "text-ivory/65" : "text-night/65"}`}>{s.short}</p>
+                  <p className={`relative mt-2 flex-1 text-sm leading-relaxed ${i === 0 ? "text-ivory/65" : "text-ink/75"}`}>{s.short}</p>
                   <Icon
                     name="arrow"
                     className={`relative mt-6 size-5 transition-transform group-hover:translate-x-1.5 ${i === 0 ? "text-emerald-300" : "text-emerald"}`}
                   />
                 </Link>
+                </SpotCard>
               </StaggerItem>
             ))}
             <StaggerItem className="sm:col-span-2 lg:col-span-3">
@@ -205,7 +209,7 @@ export default async function HomePage() {
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald">Développeurs</p>
                   <h3 className="mt-3 text-lg font-bold">Catalogue API MUZAYA</h3>
-                  <p className="mt-2 text-sm text-night/65">Intégrez nos services à vos applications.</p>
+                  <p className="mt-2 text-sm text-ink/75">Intégrez nos services à vos applications.</p>
                 </div>
                 <Icon name="arrow" className="mt-6 size-5 text-emerald transition-transform group-hover:translate-x-1.5" />
               </Link>
@@ -214,35 +218,43 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Signature de marque */}
-      <section className="relative overflow-hidden bg-night py-24 text-ivory sm:py-32">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-        <Container className="relative">
-          <BrandShowcase words={signatureWords} />
-          <Reveal delay={0.3}>
-            <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-relaxed text-ivory/65">{site.slogan}</p>
-          </Reveal>
+      {/* Signature de marque, racontée au défilement */}
+      <BrandScroll />
 
-          {/* Solutions */}
-          <div className="mt-24 sm:mt-32">
-            <Reveal>
-              <SectionHeading
-                light
-                eyebrow="Nos solutions"
-                title="Des produits pensés ici, pour les gens d'ici"
-                text="Commerce, santé, agriculture : nous construisons nos propres plateformes. Chaque produit affiche son statut réel, sans promesse en l'air."
-              />
-            </Reveal>
-            <Stagger className="mt-14 grid gap-6 md:grid-cols-3" gap={0.1}>
-              {solutions.map((s) => (
-                <StaggerItem key={s.slug}>
-                  <Tilt className="h-full">
+      {/* Solutions */}
+      <section className="relative overflow-hidden bg-night py-24 text-ivory sm:py-32">
+        <Aurora className="opacity-40" />
+        <div className="bg-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <Spotlight />
+        <Container className="relative">
+          <Reveal>
+            <SectionHeading
+              light
+              eyebrow="Nos solutions"
+              title={
+                <>
+                  Des produits pensés ici, <span className="text-shine">pour les gens d&apos;ici</span>
+                </>
+              }
+              text="Commerce, santé, agriculture : nous construisons nos propres plateformes. Chaque produit affiche son statut réel, sans promesse en l'air."
+            />
+          </Reveal>
+          <Stagger className="mt-14 grid gap-6 md:grid-cols-3" gap={0.1}>
+            {solutions.map((s) => (
+              <StaggerItem key={s.slug}>
+                <Tilt className="h-full">
+                  <SpotCard className="h-full rounded-3xl">
                     <SolutionCard s={s} dark />
-                  </Tilt>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
+                  </SpotCard>
+                </Tilt>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <Reveal className="mt-12 text-center">
+            <ButtonLink href="/solutions" variant="outline">
+              Explorer toutes nos solutions <Icon name="arrow" className="size-4" />
+            </ButtonLink>
+          </Reveal>
         </Container>
       </section>
 
@@ -266,7 +278,7 @@ export default async function HomePage() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold">{v.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-night/65">{v.text}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/75">{v.text}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -276,7 +288,7 @@ export default async function HomePage() {
           <Reveal className="mt-24">
             <div className="relative overflow-hidden rounded-[2rem] bg-white p-8 shadow-soft sm:p-12">
               <h3 className="text-center text-2xl font-bold">Comment on avance ensemble</h3>
-              <p className="mx-auto mt-2 max-w-lg text-center text-sm text-night/60">Cinq étapes simples, et vous êtes associé à chacune d&apos;elles.</p>
+              <p className="mx-auto mt-2 max-w-lg text-center text-sm text-ink/70">Cinq étapes simples, et vous êtes associé à chacune d&apos;elles.</p>
               <div className="relative mt-12">
                 <DrawLine className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-emerald/0 via-emerald/50 to-emerald/0 md:block" />
                 <Stagger as="ol" className="relative grid gap-8 md:grid-cols-5" gap={0.15}>
@@ -286,7 +298,7 @@ export default async function HomePage() {
                         {p.step}
                       </span>
                       <h4 className="mt-5 font-bold">{p.title}</h4>
-                      <p className="mt-1.5 text-sm text-night/60">{p.text}</p>
+                      <p className="mt-1.5 text-sm text-ink/70">{p.text}</p>
                     </StaggerItem>
                   ))}
                 </Stagger>
@@ -301,7 +313,7 @@ export default async function HomePage() {
         <Container className="grid items-center gap-14 lg:grid-cols-2">
           <Reveal from="right">
             <SectionHeading eyebrow="Qui sommes-nous" title="Transformer vos idées en solutions concrètes" />
-            <p className="mt-6 text-lg leading-relaxed text-night/70">{texts.aboutShort}</p>
+            <p className="mt-6 text-lg leading-relaxed text-ink/80">{texts.aboutShort}</p>
             <ButtonLink href="/a-propos" className="mt-8">
               Découvrir MUZAYA <Icon name="arrow" className="size-4" />
             </ButtonLink>
@@ -319,7 +331,7 @@ export default async function HomePage() {
             <StaggerItem>
               <div className="h-full rounded-3xl bg-white p-8 shadow-soft">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald">Mission</p>
-                <p className="mt-4 leading-relaxed text-night/75">{texts.mission}</p>
+                <p className="mt-4 leading-relaxed text-ink/85">{texts.mission}</p>
               </div>
             </StaggerItem>
             <StaggerItem>
@@ -332,12 +344,19 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Réalisations */}
+      {/* Expérience terrain par domaine */}
       <section className="py-24 sm:py-32">
+        <Container>
+          <ExperienceSection />
+        </Container>
+      </section>
+
+      {/* Réalisations */}
+      <section className="pb-24 sm:pb-32">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Reveal>
-              <SectionHeading eyebrow="Réalisations" title="Ce que nous avons construit" text="Projets livrés et en cours. Le statut affiché est toujours le statut réel." />
+              <SectionHeading eyebrow="Nos produits" title="Ce que nous construisons en ce moment" text="Nos propres produits, en cours de développement. Le statut affiché est toujours le statut réel." />
             </Reveal>
             <ButtonLink href="/realisations" variant="ghost" className="self-start md:self-auto">
               Voir le portfolio <Icon name="arrow" className="size-4" />
@@ -351,10 +370,10 @@ export default async function HomePage() {
                   className="group relative flex flex-col gap-3 p-6 transition-colors hover:bg-ivory-50 sm:flex-row sm:items-center sm:gap-8 sm:p-8"
                 >
                   <span className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-emerald transition-transform duration-300 group-hover:scale-y-100" />
-                  <span className="w-32 shrink-0 text-sm text-night/50">{r.sector}</span>
+                  <span className="w-32 shrink-0 text-sm text-ink/60">{r.sector}</span>
                   <span className="flex-1">
                     <span className="block text-lg font-bold transition-colors group-hover:text-emerald">{r.name}</span>
-                    <span className="mt-1 block text-sm text-night/60">{r.summary}</span>
+                    <span className="mt-1 block text-sm text-ink/70">{r.summary}</span>
                   </span>
                   <span
                     className={`self-start rounded-full px-3 py-1 text-xs font-semibold sm:self-auto ${
@@ -394,8 +413,27 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Questions fréquentes */}
+      <section className="bg-ivory-200/60 py-24 sm:py-32">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <SectionHeading
+              eyebrow="Questions fréquentes"
+              title="Avant de vous lancer"
+              text="Les réponses aux questions que l'on nous pose le plus souvent. Une autre question ? Écrivez-nous, on vous répond."
+            />
+            <ButtonLink href="/contact" variant="ghost" className="-ml-6 mt-6">
+              Poser une question <Icon name="arrow" className="size-4" />
+            </ButtonLink>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <Faq items={homeFaq} />
+          </Reveal>
+        </Container>
+      </section>
+
       {/* Partenariats */}
-      <section className="pb-24 sm:pb-32">
+      <section className="py-24 sm:py-32">
         <Container>
           <Reveal>
             <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-700 to-emerald p-10 text-white sm:p-16">
@@ -425,13 +463,21 @@ export default async function HomePage() {
       </section>
 
       {/* Contact */}
-      <section className="relative overflow-hidden bg-night py-24 text-ivory sm:py-32">
-        <div className="absolute -bottom-40 left-1/2 size-[600px] -translate-x-1/2 rounded-full bg-emerald/15 blur-3xl" />
+      <section className="relative overflow-hidden bg-night-900 py-28 text-ivory sm:py-40">
+        <Aurora />
+        <Spotlight />
         <Container className="relative text-center">
           <Reveal>
+            <span className="logo-gloss mx-auto mb-8 inline-flex rounded-[28%] shadow-[0_30px_70px_-15px_rgba(39,143,118,0.8)] ring-1 ring-emerald-300/40">
+              <svg viewBox="0 0 32 32" className="size-20 sm:size-24" aria-hidden="true">
+                <rect width="32" height="32" rx="9" fill="#1F3A7A" />
+                <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#6FBFAA" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="16" cy="17" r="1.6" fill="#B8E3D7" />
+              </svg>
+            </span>
             <p className="text-sm font-medium text-emerald-300">Un message, un appel, un café ?</p>
             <h2 className="mx-auto mt-4 max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
-              Vous avez un projet ? <span className="text-emerald-300">Parlons-en.</span>
+              Vous avez un projet ? <span className="text-shine">Parlons-en.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg text-ivory/65">
               Racontez-nous votre idée avec vos mots. Vous recevez une référence de suivi et une vraie personne de l&apos;équipe vous recontacte

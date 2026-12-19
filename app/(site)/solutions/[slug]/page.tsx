@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSolution, getSolutions } from "@/lib/data";
 import { solutionStatusLabel } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
-import { ButtonLink, CheckList, Container, Eyebrow, ScreenshotPlaceholder, StatusBadge } from "@/components/site/ui";
+import { ButtonLink, CheckList, Container, Eyebrow, PageShell, ScreenshotPlaceholder, StatusBadge } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
 
 export async function generateStaticParams() {
@@ -23,7 +24,16 @@ export async function generateMetadata({ params }: PageProps<"/solutions/[slug]"
   };
 }
 
-export default async function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {
+/** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */
+export default function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {
+  return (
+    <Suspense fallback={<PageShell />}>
+      <SolutionPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[slug]">["params"] }) {
   const s = await getSolution((await params).slug);
   if (!s) notFound();
   const available = s.status === "disponible";

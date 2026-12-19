@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "./icons";
 import { FadeIn, WordReveal } from "./motion";
+import { Aurora, Spotlight } from "./fx";
 import { solutionStatusLabel } from "@/lib/content";
 import type { SolutionStatus } from "@/lib/types";
 
@@ -12,8 +13,8 @@ export function Logo({ light = false, size = "md", tagline = false }: { light?: 
       <svg viewBox="0 0 32 32" className={`${big ? "size-14" : "size-10"} drop-shadow-[0_6px_18px_rgba(39,143,118,0.35)]`} aria-hidden="true">
         <defs>
           <linearGradient id={light ? "mz-logo-bg-l" : "mz-logo-bg-d"} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={light ? "#FBFAF7" : "#1F3150"} />
-            <stop offset="100%" stopColor={light ? "#ECE8DF" : "#0D1727"} />
+            <stop offset="0%" stopColor={light ? "#FBFAF7" : "#2C4A94"} />
+            <stop offset="100%" stopColor={light ? "#ECE8DF" : "#16295A"} />
           </linearGradient>
           <linearGradient id="mz-logo-st" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#6FBFAA" />
@@ -27,7 +28,7 @@ export function Logo({ light = false, size = "md", tagline = false }: { light?: 
       <span className="flex flex-col leading-none">
         <span className={`font-display font-extrabold tracking-[0.16em] ${big ? "text-3xl" : "text-xl"} ${light ? "text-ivory" : "text-night"}`}>MUZAYA</span>
         {tagline && (
-          <span className={`mt-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] ${light ? "text-emerald-300" : "text-emerald"}`}>
+          <span className={`mt-1.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.28em] ${light ? "text-emerald-300" : "text-emerald"}`}>
             Innover · Connecter · Développer
           </span>
         )}
@@ -48,7 +49,7 @@ export function ButtonLink({ href, children, variant = "primary", className = ""
   return (
     <Link
       href={href}
-      className={`group/btn inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 [&_svg]:transition-transform hover:[&_svg]:translate-x-1 ${styles} ${className}`}
+      className={`btn-shine group/btn inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 [&_svg]:transition-transform hover:[&_svg]:translate-x-1 ${styles} ${className}`}
     >
       {children}
     </Link>
@@ -81,7 +82,7 @@ export function SectionHeading({
     <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
       <h2 className={`text-3xl font-bold sm:text-4xl ${light ? "text-ivory" : "text-night"}`}>{title}</h2>
-      {text && <p className={`mt-4 text-base leading-relaxed sm:text-lg ${light ? "text-ivory/70" : "text-night/70"}`}>{text}</p>}
+      {text && <p className={`mt-4 text-base leading-relaxed sm:text-lg ${light ? "text-ivory/70" : "text-ink/80"}`}>{text}</p>}
     </div>
   );
 }
@@ -104,19 +105,39 @@ export function StatusBadge({ status, dark = false }: { status: SolutionStatus; 
   );
 }
 
-export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; title: ReactNode; text?: ReactNode; children?: ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  text,
+  children,
+  breadcrumb,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  text?: ReactNode;
+  children?: ReactNode;
+  breadcrumb?: ReactNode;
+}) {
   return (
-    <section className="relative overflow-hidden bg-night pb-20 pt-36 text-ivory sm:pt-40">
+    <section className="relative overflow-hidden bg-night-900 pb-24 pt-36 text-ivory sm:pt-44">
+      <Aurora className="opacity-70" />
       <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
-      <div className="absolute -right-40 -top-40 size-[520px] rounded-full bg-emerald/20 blur-3xl" />
-      <svg viewBox="0 0 32 32" className="pointer-events-none absolute -bottom-24 right-[-4rem] size-[26rem] opacity-[0.06]" aria-hidden="true">
-        <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#F5F3EE" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <Spotlight />
+      <svg viewBox="0 0 32 32" className="pointer-events-none absolute -bottom-20 -right-16 size-[22rem] sm:size-[30rem]" aria-hidden="true">
+        <defs>
+          <linearGradient id="ph-st" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6FBFAA" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#278F76" stopOpacity="0.05" />
+          </linearGradient>
+        </defs>
+        <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="url(#ph-st)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <Container className="relative">
+        {breadcrumb && <FadeIn className="mb-8">{breadcrumb}</FadeIn>}
         <FadeIn>
           <Eyebrow light>{eyebrow}</Eyebrow>
         </FadeIn>
-        <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
+        <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-7xl">
           {typeof title === "string" ? <WordReveal text={title} delay={0.1} /> : <FadeIn delay={0.1}>{title}</FadeIn>}
         </h1>
         {text && (
@@ -126,6 +147,7 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
         )}
         {children && <FadeIn delay={0.5}>{children}</FadeIn>}
       </Container>
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-emerald/60 to-transparent" />
     </section>
   );
 }
@@ -134,7 +156,7 @@ export function CheckList({ items, light = false }: { items: string[]; light?: b
   return (
     <ul className="space-y-2.5">
       {items.map((it) => (
-        <li key={it} className={`flex gap-3 text-sm leading-relaxed ${light ? "text-ivory/80" : "text-night/80"}`}>
+        <li key={it} className={`flex gap-3 text-sm leading-relaxed ${light ? "text-ivory/80" : "text-ink/85"}`}>
           <Icon name="check" className="mt-0.5 size-4 shrink-0 text-emerald" />
           {it}
         </li>
@@ -146,7 +168,20 @@ export function CheckList({ items, light = false }: { items: string[]; light?: b
 export function ScreenshotPlaceholder({ name }: { name: string }) {
   return (
     <div className="bg-grid-dark flex aspect-[16/10] items-center justify-center rounded-2xl border border-dashed border-night/20 bg-ivory-50">
-      <p className="px-6 text-center text-sm text-night/50">Captures d&apos;écran de {name} publiées prochainement.</p>
+      <p className="px-6 text-center text-sm text-ink/60">Captures d&apos;écran de {name} publiées prochainement.</p>
     </div>
+  );
+}
+
+/** Squelette affiché pendant qu'une page dépendant de l'URL se charge (navigation instantanée). */
+export function PageShell() {
+  return (
+    <section className="relative min-h-[70svh] overflow-hidden bg-night-900 pb-24 pt-36 sm:pt-44" aria-busy="true">
+      <Container>
+        <div className="h-4 w-40 animate-pulse rounded-full bg-ivory/10" />
+        <div className="mt-8 h-14 max-w-xl animate-pulse rounded-2xl bg-ivory/10" />
+        <div className="mt-6 h-5 max-w-2xl animate-pulse rounded-full bg-ivory/10" />
+      </Container>
+    </section>
   );
 }

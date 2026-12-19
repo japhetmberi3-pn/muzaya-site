@@ -28,7 +28,7 @@ export default async function AboutPage() {
           <SectionHeading eyebrow="Notre histoire" title="Pourquoi MUZAYA existe" />
         </Reveal>
         <Reveal delay={0.08}>
-          <p className="text-lg leading-relaxed text-night/75">{t.history}</p>
+          <p className="text-lg leading-relaxed text-ink/85">{t.history}</p>
         </Reveal>
       </Container>
 
@@ -59,7 +59,7 @@ export default async function AboutPage() {
             <div key={v.title} className="rounded-3xl bg-white p-7 shadow-soft">
               <Icon name={v.icon} className="size-6 text-emerald" />
               <h3 className="mt-4 text-lg font-bold">{v.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-night/65">{v.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/75">{v.text}</p>
             </div>
           ))}
         </div>
@@ -69,7 +69,7 @@ export default async function AboutPage() {
         <Container>
           <SectionHeading eyebrow="Équipe" title="Les femmes et les hommes de MUZAYA" />
           {team.length === 0 ? (
-            <p className="mt-8 max-w-2xl rounded-3xl bg-white p-8 text-night/65 shadow-soft">
+            <p className="mt-8 max-w-2xl rounded-3xl bg-white p-8 text-ink/75 shadow-soft">
               La présentation de l&apos;équipe dirigeante et de l&apos;équipe technique sera publiée prochainement, avec les profils validés par leurs titulaires.
             </p>
           ) : (
@@ -86,7 +86,7 @@ export default async function AboutPage() {
                         <div key={m.name} className="rounded-3xl bg-white p-6 shadow-soft">
                           <div className="flex size-14 items-center justify-center rounded-full bg-night font-display font-bold text-ivory">{m.name.charAt(0)}</div>
                           <p className="mt-4 font-bold">{m.name}</p>
-                          <p className="text-sm text-night/60">{m.role}</p>
+                          <p className="text-sm text-ink/70">{m.role}</p>
                         </div>
                       ))}
                     </div>
@@ -102,7 +102,7 @@ export default async function AboutPage() {
         <div className="rounded-3xl bg-white p-10 shadow-soft">
           <Eyebrow>Engagement</Eyebrow>
           <h2 className="text-2xl font-bold">Pour le développement numérique africain</h2>
-          <p className="mt-4 leading-relaxed text-night/70">{t.commitment}</p>
+          <p className="mt-4 leading-relaxed text-ink/80">{t.commitment}</p>
         </div>
         <div className="rounded-3xl bg-night p-10 text-ivory">
           <Eyebrow light>Collaborateurs et partenaires</Eyebrow>

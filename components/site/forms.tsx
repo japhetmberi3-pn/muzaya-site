@@ -17,7 +17,7 @@ function Field({ label, name, error, required, children, hint }: { label: string
         {label} {required ? <span className="text-emerald">*</span> : <span className="text-night/40">(facultatif)</span>}
       </label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-xs text-night/50">{hint}</p>}
+      {hint && !error && <p className="mt-1.5 text-xs text-ink/60">{hint}</p>}
       {error && (
         <p id={`${name}-error`} className="mt-1.5 text-xs font-medium text-red-600">
           {error}
@@ -84,7 +84,7 @@ function useSubmit(endpoint: string) {
 function Consent({ error }: { error?: string }) {
   return (
     <div>
-      <label className="flex items-start gap-3 text-sm text-night/70">
+      <label className="flex items-start gap-3 text-sm text-ink/80">
         <input type="checkbox" name="consent" className="mt-1 size-4 accent-emerald" aria-invalid={!!error} />
         <span>
           J&apos;accepte que MUZAYA utilise ces informations pour traiter ma demande, conformément à la{" "}
@@ -119,7 +119,7 @@ function Success({ title, children, onReset }: { title: string; children: ReactN
         <Icon name="check" className="size-7" />
       </div>
       <h2 className="mt-5 text-2xl font-bold">{title}</h2>
-      <div className="mt-3 text-night/70">{children}</div>
+      <div className="mt-3 text-ink/80">{children}</div>
       <button type="button" onClick={onReset} className="mt-8 text-sm font-semibold text-emerald hover:underline">
         Envoyer une autre demande
       </button>
@@ -208,7 +208,7 @@ export function ProjectForm({ types, budgets, delays, defaultType }: { types: re
       </div>
 
       <Field label="Pièce jointe" name="attachment" error={errors.attachment} hint="PDF, Word, Excel, PowerPoint, image ou ZIP — 5 Mo maximum.">
-        <label htmlFor="attachment" className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-night/20 bg-ivory-50 px-4 py-4 text-sm text-night/60 hover:border-emerald">
+        <label htmlFor="attachment" className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-night/20 bg-ivory-50 px-4 py-4 text-sm text-ink/70 hover:border-emerald">
           <Icon name="upload" className="size-5 text-emerald" />
           {fileName || "Ajouter un cahier des charges, une maquette…"}
         </label>

@@ -4,7 +4,6 @@ import {
   MotionConfig,
   motion,
   useInView,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -24,8 +23,34 @@ const noopSubscribe = () => () => {};
  */
 export function useSafeReducedMotion() {
   const pref = useReducedMotion();
-  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const hydrated = useHydrated();
   return hydrated ? !!pref : false;
+}
+
+/** `false` au rendu serveur et pendant l'hydratation de ce composant, `true` ensuite. */
+function useHydrated() {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
+/**
+ * Attributs du filet de sécurité réseau lent (voir .mz-failsafe dans globals.css) :
+ * tant que ce bloc n'est pas hydraté, le CSS l'affiche au bout de 1,5 s.
+ */
+function useFailsafe() {
+  const live = useHydrated();
+  return { "data-mz-reveal": "", "data-mz-live": live ? "" : undefined };
+}
+
+declare global {
+  interface Window {
+    __mzIntro?: boolean;
+  }
+}
+
+/** Décalage (s) à ajouter aux animations du hero pendant que l'écran d'intro se joue. */
+export function introDelay() {
+  if (typeof window === "undefined") return 0;
+  return window.__mzIntro && performance.now() < 2600 ? 1.9 : 0;
 }
 
 /** Respecte la préférence système : animations de transformation coupées pour qui l'a demandé. */
@@ -36,6 +61,13 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 /* ------------------------------------------------------------------ */
 /* Apparitions                                                         */
 /* ------------------------------------------------------------------ */
+
+/**
+ * Zone d'observation étendue très loin vers le haut : un élément que l'on a déjà dépassé
+ * (saut avec la touche Fin, lien d'ancre, défilement très rapide) compte comme « vu »
+ * et s'affiche tout de suite au lieu d'attendre le filet de sécurité.
+ */
+const seen = (bottom: 60 | 80) => `100000px 0px -${bottom}px 0px` as `${number}px ${number}px ${number}px ${number}px`;
 
 type Dir = "up" | "down" | "left" | "right" | "none";
 const offset = (d: Dir, n = 28) =>
@@ -55,19 +87,22 @@ export function Reveal({
 }) {
   const reduce = useSafeReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
+  const inView = useInView(ref, { once: true, margin: seen(60) });
   const [fallback, setFallback] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setFallback(true), 2500);
     return () => clearTimeout(t);
   }, []);
   const shown = inView || fallback;
+  const fs = useFailsafe();
   return (
     <motion.div
+      {...fs}
+      key={reduce ? "still" : "live"}
       ref={ref}
       className={className}
       initial={reduce ? false : { opacity: 0, filter: "blur(6px)", ...offset(from) }}
-      animate={shown ? { opacity: 1, x: 0, y: 0, filter: "blur(0px)" } : undefined}
+      animate={reduce || shown ? { opacity: 1, x: 0, y: 0, filter: "blur(0px)" } : undefined}
       transition={{ duration: 0.75, delay: inView ? delay : 0, ease }}
     >
       {children}
@@ -101,21 +136,24 @@ export function Stagger({
   const reduce = useSafeReducedMotion();
   const Comp = motion[as];
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" });
+  const inView = useInView(ref, { once: true, margin: seen(80) });
   const [fallback, setFallback] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setFallback(true), 2500);
     return () => clearTimeout(t);
   }, []);
   const shown = immediate || inView || fallback;
+  const fs = useFailsafe();
   return (
     <Comp
+      {...fs}
+      key={reduce ? "still" : "live"}
       ref={ref as never}
       className={className}
       variants={staggerParent}
       custom={gap}
       initial={reduce ? false : "hidden"}
-      animate={shown ? "show" : "hidden"}
+      animate={reduce || shown ? "show" : "hidden"}
     >
       {children}
     </Comp>
@@ -124,28 +162,44 @@ export function Stagger({
 
 export function StaggerItem({ children, className = "", as = "div" }: { children: ReactNode; className?: string; as?: "div" | "li" }) {
   const Comp = motion[as];
+  const fs = useFailsafe();
   return (
-    <Comp className={className} variants={staggerChild}>
+    <Comp {...fs} className={className} variants={staggerChild}>
       {children}
     </Comp>
   );
 }
 
-/** Titre révélé mot à mot. */
-export function WordReveal({ text, className = "", delay = 0 }: { text: string; className?: string; delay?: number }) {
+/** Titre révélé mot à mot ; les mots de `highlight` reçoivent un dégradé brillant. */
+export function WordReveal({
+  text,
+  className = "",
+  delay = 0,
+  afterIntro = false,
+  highlight = [],
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  afterIntro?: boolean;
+  highlight?: string[];
+}) {
   const reduce = useSafeReducedMotion();
   const words = text.split(" ");
+  const base = delay + (afterIntro ? introDelay() : 0);
+  const hl = highlight.map((h) => h.toLowerCase().replace(/[.,!?]/g, ""));
   return (
     <span className={className} aria-label={text}>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden="true">
           <motion.span
+            key={reduce ? "still" : "live"}
             className="inline-block"
             initial={reduce ? false : { y: "105%", rotate: 4 }}
             animate={{ y: "0%", rotate: 0 }}
-            transition={{ duration: 0.8, delay: delay + i * 0.06, ease }}
+            transition={{ duration: 0.85, delay: base + i * 0.06, ease }}
           >
-            {w}
+            <span className={hl.includes(w.toLowerCase().replace(/[.,!?]/g, "")) ? "text-shine" : undefined}>{w}</span>
             {i < words.length - 1 ? "\u00a0" : ""}
           </motion.span>
         </span>
@@ -155,14 +209,28 @@ export function WordReveal({ text, className = "", delay = 0 }: { text: string; 
 }
 
 /** Fondu simple au montage (pour les héros de page). */
-export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+export function FadeIn({
+  children,
+  delay = 0,
+  className = "",
+  afterIntro = false,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+  afterIntro?: boolean;
+}) {
   const reduce = useSafeReducedMotion();
+  const d = delay + (afterIntro ? introDelay() : 0);
+  const fs = useFailsafe();
   return (
     <motion.div
+      {...fs}
+      key={reduce ? "still" : "live"}
       className={className}
       initial={reduce ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay, ease }}
+      transition={{ duration: 0.7, delay: d, ease }}
     >
       {children}
     </motion.div>
@@ -235,28 +303,6 @@ export function ScrollProgress() {
   return <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-emerald via-emerald-300 to-emerald" style={{ scaleX }} />;
 }
 
-/** Bande défilante continue. */
-export function Marquee({ items, className = "" }: { items: string[]; className?: string }) {
-  const reduce = useSafeReducedMotion();
-  const row = [...items, ...items];
-  return (
-    <div className={`relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] ${className}`}>
-      <motion.ul
-        className="flex shrink-0 items-center gap-10 pr-10"
-        animate={reduce ? undefined : { x: ["0%", "-50%"] }}
-        transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
-      >
-        {row.map((it, i) => (
-          <li key={i} className="flex shrink-0 items-center gap-10 whitespace-nowrap font-display text-lg font-bold text-night/70 sm:text-xl" aria-hidden={i >= items.length}>
-            {it}
-            <LogoMarkStatic className="size-5 opacity-60" />
-          </li>
-        ))}
-      </motion.ul>
-    </div>
-  );
-}
-
 /** Élément décoratif qui se déplace légèrement au défilement. */
 export function Parallax({ children, className = "", amount = 60 }: { children?: ReactNode; className?: string; amount?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -279,7 +325,7 @@ export function DrawLine({ className = "" }: { className?: string }) {
       className={`block origin-left ${className}`}
       initial={reduce ? false : { scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+      viewport={{ once: true, margin: seen(80) }}
       transition={{ duration: 1.4, ease }}
     />
   );
@@ -288,20 +334,22 @@ export function DrawLine({ className = "" }: { className?: string }) {
 /** Soulignement « fait main » qui se trace sous un mot. */
 export function Scribble({ children, className = "" }: { children: ReactNode; className?: string }) {
   const reduce = useSafeReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
   return (
-    <span className={`relative inline-block whitespace-nowrap ${className}`}>
+    <span ref={ref} className={`relative inline-block whitespace-nowrap ${className}`}>
       {children}
       <svg viewBox="0 0 200 14" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1 left-0 h-[0.35em] w-full" aria-hidden="true">
         <motion.path
+          key={reduce ? "static" : "anim"}
           d="M3 9c40-6 90-8 140-5 18 1 36 3 54 6"
           fill="none"
           stroke="#278F76"
           strokeWidth="4"
           strokeLinecap="round"
           initial={reduce ? false : { pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.6, ease: "easeInOut" }}
+          animate={inView || reduce ? { pathLength: 1 } : undefined}
+          transition={{ duration: 0.9, delay: 0.5, ease: "easeInOut" }}
         />
       </svg>
     </span>
@@ -313,14 +361,6 @@ export function Scribble({ children, className = "" }: { children: ReactNode; cl
 /* ------------------------------------------------------------------ */
 
 const M_PATH = "M8 22V10l8 7 8-7v12";
-
-function LogoMarkStatic({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path d={M_PATH} fill="none" stroke="#278F76" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 /**
  * Monogramme MUZAYA animé : le « M » se trace au chargement,
@@ -344,6 +384,7 @@ export function LogoMark({
   const st = `mz-st-${uid}`;
   return (
     <motion.svg
+      key={reduce ? "static" : "anim"}
       viewBox="0 0 32 32"
       className={className}
       aria-hidden="true"
@@ -352,8 +393,8 @@ export function LogoMark({
     >
       <defs>
         <linearGradient id={bg} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={light ? "#FBFAF7" : "#1F3150"} />
-          <stop offset="100%" stopColor={light ? "#ECE8DF" : "#0D1727"} />
+          <stop offset="0%" stopColor={light ? "#FBFAF7" : "#2C4A94"} />
+          <stop offset="100%" stopColor={light ? "#ECE8DF" : "#16295A"} />
         </linearGradient>
         <linearGradient id={st} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#6FBFAA" />
@@ -401,12 +442,14 @@ export function AnimatedLogo({ light = false }: { light?: boolean }) {
   const letters = "MUZAYA".split("");
   return (
     <motion.span className="group inline-flex items-center gap-3" aria-label="MUZAYA" initial="rest" whileHover="hover" animate="rest">
-      <LogoMark className="size-10 drop-shadow-[0_6px_18px_rgba(39,143,118,0.35)]" light={light} />
+      <span className="logo-gloss inline-flex rounded-[28%] shadow-[0_8px_24px_-6px_rgba(39,143,118,0.6)]">
+        <LogoMark className="size-11" light={light} />
+      </span>
       <span className="flex flex-col leading-none">
         <span className={`flex font-display text-xl font-extrabold tracking-[0.16em] transition-colors duration-300 ${light ? "text-ivory" : "text-night"}`}>
           {letters.map((l, i) => (
             <motion.span
-              key={i}
+              key={`${reduce ? "s" : "l"}${i}`}
               className="inline-block"
               initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -422,209 +465,5 @@ export function AnimatedLogo({ light = false }: { light?: boolean }) {
         </span>
       </span>
     </motion.span>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Visuel du hero : le logo au centre d'un écosystème                  */
-/* ------------------------------------------------------------------ */
-
-export function HeroVisual() {
-  const reduce = useSafeReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 60, damping: 18 });
-  const sy = useSpring(my, { stiffness: 60, damping: 18 });
-  const logoX = useTransform(sx, (v) => v * 18);
-  const logoY = useTransform(sy, (v) => v * 18);
-  const ringX = useTransform(sx, (v) => v * -10);
-  const ringY = useTransform(sy, (v) => v * -10);
-
-  const nodes = [
-    { label: "Web", angle: -90 },
-    { label: "Mobile", angle: -30 },
-    { label: "API", angle: 30 },
-    { label: "Cloud", angle: 90 },
-    { label: "Data", angle: 150 },
-    { label: "ERP", angle: 210 },
-  ];
-  const R = 42; // rayon en % du conteneur
-
-  return (
-    <div
-      ref={ref}
-      className="relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[500px]"
-      onPointerMove={(e) => {
-        if (reduce || !ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
-      onPointerLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
-    >
-      {/* Halo */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-[12%] rounded-full bg-emerald/30 blur-3xl"
-        animate={reduce ? undefined : { scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Anneaux en rotation */}
-      <motion.div aria-hidden="true" className="absolute inset-0" style={{ x: ringX, y: ringY }}>
-        <motion.div
-          className="absolute inset-[8%] rounded-full border border-dashed border-ivory/15"
-          animate={reduce ? undefined : { rotate: 360 }}
-          transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.div
-          className="absolute inset-[24%] rounded-full border border-ivory/10"
-          animate={reduce ? undefined : { rotate: -360 }}
-          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-        >
-          <span className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-emerald-300 shadow-[0_0_12px_#6FBFAA]" />
-        </motion.div>
-      </motion.div>
-
-      {/* Liaisons */}
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        <defs>
-          <linearGradient id="hero-line" x1="0" x2="1">
-            <stop offset="0%" stopColor="#278F76" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#6FBFAA" stopOpacity="0.15" />
-          </linearGradient>
-        </defs>
-        {nodes.map((n, i) => {
-          const a = (n.angle * Math.PI) / 180;
-          const x2 = 50 + Math.cos(a) * R;
-          const y2 = 50 + Math.sin(a) * R;
-          return (
-            <g key={n.label}>
-              <motion.line
-                x1="50"
-                y1="50"
-                x2={x2}
-                y2={y2}
-                stroke="url(#hero-line)"
-                strokeWidth="0.35"
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 1.1, delay: 0.9 + i * 0.1, ease: "easeOut" }}
-              />
-              {!reduce && (
-                <motion.circle
-                  r="0.9"
-                  fill="#6FBFAA"
-                  initial={{ cx: 50, cy: 50, opacity: 0 }}
-                  animate={{ cx: [50, x2], cy: [50, y2], opacity: [0, 1, 0] }}
-                  transition={{ duration: 2.4, delay: 2 + i * 0.55, repeat: Infinity, repeatDelay: 2.6, ease: "easeInOut" }}
-                />
-              )}
-            </g>
-          );
-        })}
-      </svg>
-
-      {/* Modules */}
-      {nodes.map((n, i) => {
-        const a = (n.angle * Math.PI) / 180;
-        return (
-          <motion.div
-            key={n.label}
-            className="absolute -translate-x-1/2 -translate-y-1/2"
-            style={{ left: `${50 + Math.cos(a) * R}%`, top: `${50 + Math.sin(a) * R}%` }}
-            initial={reduce ? false : { opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ type: "spring", stiffness: 220, damping: 16, delay: 1.2 + i * 0.1 }}
-          >
-            <motion.div
-              className="flex items-center gap-2 rounded-xl bg-night-700/90 px-3 py-2 text-xs font-medium text-ivory shadow-lift ring-1 ring-ivory/15 backdrop-blur"
-              animate={reduce ? undefined : { y: [0, i % 2 ? 5 : -5, 0] }}
-              transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
-              whileHover={{ scale: 1.1 }}
-            >
-              <span className="size-2 rounded-full bg-emerald shadow-[0_0_8px_#278F76]" />
-              {n.label}
-            </motion.div>
-          </motion.div>
-        );
-      })}
-
-      {/* Logo au centre */}
-      <motion.div className="absolute inset-0 flex items-center justify-center" style={{ x: logoX, y: logoY }}>
-        <motion.div
-          className="relative"
-          initial={reduce ? false : { scale: 0.5, opacity: 0, rotate: -12 }}
-          animate={{ scale: 1, opacity: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.2 }}
-        >
-          <motion.div
-            className="relative"
-            animate={reduce ? undefined : { y: [0, -8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            {!reduce && (
-              <motion.span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-[28%] ring-2 ring-emerald/60"
-                animate={{ scale: [1, 1.45], opacity: [0.6, 0] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut", delay: 1.8 }}
-              />
-            )}
-            <LogoMark className="relative size-28 drop-shadow-[0_30px_50px_rgba(39,143,118,0.55)] sm:size-36" delay={0.4} />
-          </motion.div>
-          <motion.p
-            className="mt-4 text-center font-display text-sm font-extrabold tracking-[0.35em] text-ivory"
-            initial={reduce ? false : { opacity: 0, letterSpacing: "0.1em" }}
-            animate={{ opacity: 1, letterSpacing: "0.35em" }}
-            transition={{ duration: 1, delay: 1.3, ease }}
-          >
-            MUZAYA
-          </motion.p>
-        </motion.div>
-      </motion.div>
-    </div>
-  );
-}
-
-/** Grand logo de marque (section signature). */
-export function BrandShowcase({ words }: { words: string[] }) {
-  const reduce = useSafeReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const rotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-10, 10]);
-
-  return (
-    <div ref={ref} className="flex flex-col items-center text-center">
-      <motion.div style={{ rotate }} className="relative">
-        <motion.div
-          aria-hidden="true"
-          className="absolute -inset-10 rounded-full bg-emerald/25 blur-3xl"
-          animate={reduce ? undefined : { scale: [0.9, 1.1, 0.9] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        />
-        {inView && <LogoMark className="relative size-32 drop-shadow-2xl sm:size-44" />}
-        {!inView && <div className="size-32 sm:size-44" />}
-      </motion.div>
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-display text-2xl font-extrabold sm:text-4xl">
-        {words.map((w, i) => (
-          <motion.span
-            key={w}
-            className="inline-flex items-center gap-5"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.6, delay: 0.8 + i * 0.25, ease }}
-          >
-            <span className={i === 1 ? "text-emerald-300" : "text-ivory"}>{w}</span>
-            {i < words.length - 1 && <span className="size-2 rounded-full bg-emerald" />}
-          </motion.span>
-        ))}
-      </div>
-    </div>
   );
 }

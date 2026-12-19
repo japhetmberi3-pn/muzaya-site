@@ -45,11 +45,11 @@ export default function StartProjectPage() {
           </div>
           <div className="rounded-3xl bg-white p-8 shadow-soft">
             <h2 className="font-bold">Une question avant ?</h2>
-            <a href={`mailto:${site.contact.email}`} className="mt-4 flex items-center gap-3 text-sm text-night/75 hover:text-emerald">
+            <a href={`mailto:${site.contact.email}`} className="mt-4 flex items-center gap-3 text-sm text-ink/85 hover:text-emerald">
               <Icon name="mail" className="size-5 text-emerald" /> {site.contact.email}
             </a>
             {site.contact.phone && (
-              <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="mt-3 flex items-center gap-3 text-sm text-night/75 hover:text-emerald">
+              <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="mt-3 flex items-center gap-3 text-sm text-ink/85 hover:text-emerald">
                 <Icon name="phone" className="size-5 text-emerald" /> {site.contact.phone}
               </a>
             )}
