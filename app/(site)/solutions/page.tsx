@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getSolutions } from "@/lib/data";
 import { Container, PageHero, ButtonLink } from "@/components/site/ui";
 import { SolutionCard } from "@/components/site/cards";
 import { Reveal } from "@/components/site/motion";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Nos solutions — ZAYOMA MALL, PharmaConnect, AKI-MUZA",
-  description: "Les produits numériques de l'écosystème Roo! pour le commerce, la santé et l'agriculture, avec leur statut réel.",
-  alternates: { canonical: "/solutions" },
-};
+  description:
+    "Les produits numériques conçus par Roo! pour le commerce, la santé et l'agriculture en Afrique, avec leur statut réel.",
+  path: "/solutions",
+});
 
 export default async function SolutionsPage() {
   const solutions = await getSolutions();

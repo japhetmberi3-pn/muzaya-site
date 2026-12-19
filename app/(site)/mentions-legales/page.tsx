@@ -1,9 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Container, PageHero } from "@/components/site/ui";
 
-export const metadata: Metadata = { title: "Mentions légales", alternates: { canonical: "/mentions-legales" } };
+export const metadata: Metadata = pageMeta({
+  title: "Mentions légales",
+  description:
+    "Mentions légales du site Roo! : éditeur, hébergement, propriété intellectuelle et responsabilité.",
+  path: "/mentions-legales",
+});
 
 export default function LegalPage() {
   return (

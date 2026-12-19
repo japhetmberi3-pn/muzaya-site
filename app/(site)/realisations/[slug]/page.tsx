@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, ldJson, pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/realisations/[slug]">): Promise<Metadata> {
   const r = await getRealisation((await params).slug);
   if (!r) return {};
-  return { title: `${r.name} — Réalisation`, description: r.summary, alternates: { canonical: `/realisations/${r.slug}` } };
+  return pageMeta({ title: `${r.name} — Réalisation`, description: r.summary, path: `/realisations/${r.slug}` });
 }
 
 /** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */
@@ -38,6 +39,10 @@ async function RealisationPageContent({ params }: { params: PageProps<"/realisat
   ];
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([
+          { name: "Réalisations", path: "/realisations" },
+          { name: r.name, path: `/realisations/${r.slug}` },
+        ]))} />
       <section className="bg-night pb-16 pt-36 text-ivory sm:pt-40">
         <Container>
           <Link href="/realisations" className="mb-8 inline-flex items-center gap-2 text-sm text-ivory/60 hover:text-ivory">

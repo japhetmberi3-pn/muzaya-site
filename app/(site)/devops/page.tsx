@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { devopsDomains, devopsOffers } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
 import { ButtonLink, CheckList, Container, PageHero, SectionHeading } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "Pôle DevOps, Cloud & Infrastructure",
+export const metadata: Metadata = pageMeta({
+  title: "DevOps, cloud et infrastructure au Congo",
   description:
-    "Docker, Kubernetes, CI/CD, Terraform, Ansible, supervision Prometheus/Grafana, DevSecOps et maintenance : Roo! prend en charge l'infrastructure de vos applications.",
-  alternates: { canonical: "/devops" },
-};
+    "Docker, Kubernetes, CI/CD, Terraform, supervision et maintenance : Roo! met en place et fait vivre l'infrastructure de vos applications, en toute sécurité.",
+  path: "/devops",
+});
 
 export default function DevopsPage() {
   return (

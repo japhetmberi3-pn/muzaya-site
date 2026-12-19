@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getRealisations } from "@/lib/data";
 import { Container, PageHero, SectionHeading } from "@/components/site/ui";
 import { ExperienceSection } from "@/components/site/experience";
 import { PortfolioGrid } from "@/components/site/portfolio";
 
-export const metadata: Metadata = {
-  title: "Réalisations et portfolio",
-  description: "Applications web et mobiles, sites, logiciels et intégrations API réalisés ou en cours de développement par Roo!",
-  alternates: { canonical: "/realisations" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Réalisations, expérience et portfolio",
+  description:
+    "Plateformes d'emploi, marketplaces, santé, assurance, éducation, applications mobiles : l'expérience de Roo! par domaine et ses projets en cours.",
+  path: "/realisations",
+});
 
 export default async function RealisationsPage() {
   const items = await getRealisations();

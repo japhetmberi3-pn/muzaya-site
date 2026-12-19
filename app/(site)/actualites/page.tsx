@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getArticles } from "@/lib/data";
 import { articleCategories } from "@/lib/content";
 import { Container, PageHero } from "@/components/site/ui";
 import { ArticleFilter } from "./filter";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Actualités et publications",
-  description: "Actualités de Roo! : innovation technologique, lancements de produits, transformation numérique et conseils informatiques.",
-  alternates: { canonical: "/actualites" },
-};
+  description:
+    "Actualités de Roo! : innovation technologique, lancements de produits, transformation numérique et conseils pour vos projets informatiques.",
+  path: "/actualites",
+});
 
 export default async function NewsPage() {
   const articles = await getArticles();

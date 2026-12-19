@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { site } from "@/lib/site";
 import { Icon } from "@/components/site/icons";
@@ -8,11 +9,12 @@ import { ProjectFormEntry } from "@/components/site/form-entry";
 import { ProjectForm } from "@/components/site/forms";
 import { budgets, delays, projectTypes } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Démarrer un projet — Demande de devis",
-  description: "Confiez votre projet d'application, de site web, de logiciel, d'API ou d'infrastructure à Roo! Réponse rapide et référence de suivi.",
-  alternates: { canonical: "/demarrer-un-projet" },
-};
+  description:
+    "Confiez votre projet d'application, de site web, de logiciel, d'API ou d'infrastructure à Roo! : une vraie personne vous recontacte, avec une référence de suivi.",
+  path: "/demarrer-un-projet",
+});
 
 const steps = [
   ["Votre demande est enregistrée", "Vous recevez immédiatement une référence de suivi."],

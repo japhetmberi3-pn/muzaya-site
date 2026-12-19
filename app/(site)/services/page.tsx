@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { serviceHref, services } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
 import { ButtonLink, CheckList, Container, PageHero } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "Services — Développement web, mobile, logiciels, API et DevOps",
+export const metadata: Metadata = pageMeta({
+  title: "Services numériques : web, mobile, logiciels, API",
   description:
-    "Développement d'applications web et mobiles, création de sites web, logiciels sur mesure, API et intégration, cloud et DevOps, conseil en transformation numérique au Congo.",
-  alternates: { canonical: "/services" },
-};
+    "Développement d'applications web et mobiles, création de sites, logiciels sur mesure, API, cloud et DevOps, conseil en transformation numérique : nos services au Congo.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

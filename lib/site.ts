@@ -1,12 +1,25 @@
 // Informations institutionnelles. Les champs vides ne sont pas affichés :
 // renseignez-les uniquement lorsqu'ils sont officiellement validés.
+/**
+ * Adresse publique du site : canoniques, sitemap, robots, Open Graph et données structurées
+ * en dépendent. En production elle DOIT être définie (NEXT_PUBLIC_SITE_URL), sinon Google
+ * recevrait des liens vers « localhost ».
+ */
+function siteUrl() {
+  const url = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
+  if (!url && process.env.NODE_ENV === "production") {
+    console.warn("[SEO] NEXT_PUBLIC_SITE_URL n'est pas défini : les liens canoniques et le sitemap pointent vers localhost.");
+  }
+  return url || "http://localhost:3000";
+}
+
 export const site = {
   name: "Roo!",
   signature: "Innover • Connecter • Développer",
   slogan: "Construire aujourd'hui les solutions numériques de demain.",
   description:
     "Roo! conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl(),
   locale: "fr_FR",
   country: "Congo-Brazzaville",
   contact: {

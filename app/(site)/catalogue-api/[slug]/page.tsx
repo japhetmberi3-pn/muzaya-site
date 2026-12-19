@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getApi, getApis } from "@/lib/data";
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/catalogue-api/[slug]">): Promise<Metadata> {
   const a = await getApi((await params).slug);
-  return a ? { title: `${a.name} — API`, description: a.description, alternates: { canonical: `/catalogue-api/${a.slug}` } } : {};
+  return a ? pageMeta({ title: `${a.name} — API`, description: a.description, path: `/catalogue-api/${a.slug}` }) : {};
 }
 
 /** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */

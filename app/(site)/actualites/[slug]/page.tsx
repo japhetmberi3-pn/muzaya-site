@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, ldJson, pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,13 +21,15 @@ export async function generateMetadata({ params }: PageProps<"/actualites/[slug]
   if (!a) return {};
   const title = a.seoTitle || a.title;
   const description = a.seoDescription || a.excerpt;
-  return {
+  return pageMeta({
     title,
     description,
-    keywords: a.tags,
-    alternates: { canonical: `/actualites/${a.slug}` },
-    openGraph: { type: "article", title, description, publishedTime: a.publishedAt, tags: a.tags, images: a.cover ? [a.cover] : undefined },
-  };
+    path: `/actualites/${a.slug}`,
+    type: "article",
+    publishedTime: a.publishedAt,
+    tags: a.tags,
+    image: a.cover || undefined,
+  });
 }
 
 /** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */
@@ -51,13 +54,18 @@ async function ArticlePageContent({ params }: { params: PageProps<"/actualites/[
     description: a.excerpt,
     datePublished: a.publishedAt,
     author: { "@type": "Organization", name: a.author || "Roo!" },
-    publisher: { "@type": "Organization", name: "Roo!", logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
+    publisher: { "@id": `${site.url}/#organisation` },
+    inLanguage: "fr",
     mainEntityOfPage: url,
     ...(a.cover ? { image: `${site.url}${a.cover}` } : {}),
   };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([
+          { name: "Actualités", path: "/actualites" },
+          { name: a.title, path: `/actualites/${a.slug}` },
+        ]))} />
       <section className="bg-night pb-16 pt-36 text-ivory sm:pt-40">
         <Container className="max-w-4xl">
           <Link href="/actualites" className="mb-8 inline-flex items-center gap-2 text-sm text-ivory/60 hover:text-ivory">
@@ -100,7 +108,7 @@ async function ArticlePageContent({ params }: { params: PageProps<"/actualites/[
           </Container>
         </section>
       )}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(jsonLd)} />
     </>
   );
 }

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getApis } from "@/lib/data";
 import { Icon } from "@/components/site/icons";
 import { ButtonLink, CheckList, Container, PageHero } from "@/components/site/ui";
 
-export const metadata: Metadata = {
-  title: "Catalogue API — Intégrez les services Roo!",
-  description: "Les API publiques et commerciales de Roo! : description, fonctionnalités, documentation, conditions d'accès et tarifs.",
-  alternates: { canonical: "/catalogue-api" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Catalogue API — Intégrez nos services",
+  description:
+    "Les API publiques et commerciales de Roo! : fonctionnalités, documentation, conditions d'accès et tarifs, pour connecter vos applications.",
+  path: "/catalogue-api",
+});
 
 export default async function ApiCatalogPage() {
   const apis = await getApis();

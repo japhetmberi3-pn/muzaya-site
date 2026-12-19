@@ -27,12 +27,12 @@ export const metadata: Metadata = {
     "DevOps Brazzaville",
   ],
   applicationName: "Roo!",
-  alternates: { canonical: "/", languages: { "fr-FR": "/" } },
   openGraph: {
     type: "website",
     locale: site.locale,
     siteName: "Roo!",
     title: "Roo! — Innover • Connecter • Développer",
+    url: "/",
     description: site.description,
   },
   twitter: { card: "summary_large_image", title: "Roo!", description: site.description },

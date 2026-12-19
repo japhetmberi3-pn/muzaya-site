@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, ldJson, pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,12 +17,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/solutions/[slug]">): Promise<Metadata> {
   const s = await getSolution((await params).slug);
   if (!s) return {};
-  return {
-    title: `${s.name} — ${s.tagline}`,
+  return pageMeta({
+    title: `${s.name} — ${s.tagline.replace(/[.!]+$/, "")}`,
     description: s.summary,
-    alternates: { canonical: `/solutions/${s.slug}` },
-    openGraph: { title: s.name, description: s.summary },
-  };
+    path: `/solutions/${s.slug}`,
+    ownImage: true,
+  });
 }
 
 /** Le slug est une donnée d'URL : lu dans un enfant suspendu pour garder la navigation instantanée. */
@@ -40,6 +41,10 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([
+          { name: "Solutions", path: "/solutions" },
+          { name: s.name, path: `/solutions/${s.slug}` },
+        ]))} />
       <section className="relative overflow-hidden bg-night pb-20 pt-36 text-ivory sm:pt-40">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
         <Container className="relative">

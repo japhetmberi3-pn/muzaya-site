@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { site } from "@/lib/site";
 import { Icon } from "@/components/site/icons";
@@ -6,11 +7,12 @@ import { ButtonLink, Container, PageHero } from "@/components/site/ui";
 import { ContactFormEntry } from "@/components/site/form-entry";
 import { ContactForm } from "@/components/site/forms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact et partenariats",
-  description: "Contactez Roo! pour une demande commerciale, un partenariat ou toute question. Brazzaville, Congo.",
-  alternates: { canonical: "/contact" },
-};
+  description:
+    "Contactez Roo! à Brazzaville pour un projet, une demande commerciale, un partenariat ou une simple question. Une vraie personne de l'équipe vous répond.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const c = site.contact;

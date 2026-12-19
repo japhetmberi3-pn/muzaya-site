@@ -1,9 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Container, PageHero } from "@/components/site/ui";
 
-export const metadata: Metadata = { title: "Politique de confidentialité", alternates: { canonical: "/confidentialite" } };
+export const metadata: Metadata = pageMeta({
+  title: "Politique de confidentialité",
+  description:
+    "Quelles données Roo! collecte via ses formulaires, pourquoi, combien de temps elles sont conservées et comment exercer vos droits d'accès et de suppression.",
+  path: "/confidentialite",
+});
 
 export default function PrivacyPage() {
   return (

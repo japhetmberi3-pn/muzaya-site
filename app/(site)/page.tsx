@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
 import { getArticles, getRealisations, getSolutions, getTexts } from "@/lib/data";
 import { homeFaq, process, serviceHref, services, values } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
@@ -37,6 +39,14 @@ const promises = [
     text: "Maintenance, évolutions, conseils : votre solution continue de grandir avec votre activité.",
   },
 ];
+
+export const metadata: Metadata = pageMeta({
+  title: "Roo! — Applications, sites et logiciels au Congo",
+  absoluteTitle: true,
+  description:
+    "Roo!, entreprise technologique à Brazzaville : applications web et mobiles, sites, logiciels sur mesure, API, cloud et DevOps. Parlons de votre projet.",
+  path: "/",
+});
 
 export default async function HomePage() {
   const [texts, solutions, realisations, articles] = await Promise.all([getTexts(), getSolutions(), getRealisations(), getArticles()]);

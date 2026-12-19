@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getTexts } from "@/lib/data";
 import { values } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -6,11 +7,12 @@ import { Icon } from "@/components/site/icons";
 import { ButtonLink, Container, Eyebrow, PageHero, SectionHeading } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
 
-export const metadata: Metadata = {
-  title: "À propos de Roo!",
-  description: "Histoire, vision, mission et valeurs de Roo! — entreprise technologique engagée pour le développement numérique africain.",
-  alternates: { canonical: "/a-propos" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "À propos — Notre histoire et nos valeurs",
+  description:
+    "Histoire, vision, mission et valeurs de Roo!, entreprise technologique de Brazzaville engagée pour le développement numérique africain.",
+  path: "/a-propos",
+});
 
 // Ne publier que des profils validés : ajoutez-les ici lorsqu'ils le sont.
 const team: { name: string; role: string; group: "direction" | "technique" }[] = [];

@@ -1,5 +1,6 @@
 "use client";
 
+import { ldJson } from "@/lib/seo";
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 
@@ -76,7 +77,7 @@ export function Faq({ items, light = false }: { items: Item[]; light?: boolean }
           </div>
         );
       })}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(jsonLd)} />
     </div>
   );
 }

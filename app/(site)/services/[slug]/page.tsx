@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, ldJson, pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
+import { site } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { process, serviceHref, services } from "@/lib/content";
@@ -20,12 +22,12 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const s = detailServices.find((x) => x.slug === slug);
   if (!s) return {};
-  return {
+  return pageMeta({
     title: `${s.title} au Congo`,
     description: `${s.intro} ${s.short}`,
-    alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { title: s.title, description: s.short },
-  };
+    path: `/services/${s.slug}`,
+    ownImage: true,
+  });
 }
 
 /**
@@ -48,6 +50,22 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson([
+          breadcrumbLd([
+            { name: "Services", path: "/services" },
+            { name: s.title, path: `/services/${s.slug}` },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: s.title,
+            serviceType: s.title,
+            description: `${s.intro} ${s.short}`,
+            url: `${site.url}/services/${s.slug}`,
+            provider: { "@id": `${site.url}/#organisation` },
+            areaServed: { "@type": "Country", name: "République du Congo" },
+          },
+        ])} />
       <PageHero
         eyebrow="Nos services"
         title={s.title}
