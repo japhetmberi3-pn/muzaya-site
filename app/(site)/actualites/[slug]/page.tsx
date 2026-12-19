@@ -50,8 +50,8 @@ async function ArticlePageContent({ params }: { params: PageProps<"/actualites/[
     headline: a.title,
     description: a.excerpt,
     datePublished: a.publishedAt,
-    author: { "@type": "Organization", name: a.author || "MUZAYA" },
-    publisher: { "@type": "Organization", name: "MUZAYA", logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
+    author: { "@type": "Organization", name: a.author || "Roo!" },
+    publisher: { "@type": "Organization", name: "Roo!", logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
     mainEntityOfPage: url,
     ...(a.cover ? { image: `${site.url}${a.cover}` } : {}),
   };

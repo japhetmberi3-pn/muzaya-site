@@ -9,11 +9,11 @@ export function seedDatabase(): Database {
     texts: {
       heroTitle: "Construire aujourd'hui les solutions numériques de demain.",
       heroText:
-        "MUZAYA conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
+        "Roo! conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
       aboutShort:
-        "MUZAYA est une entreprise technologique spécialisée dans la conception, le développement et le déploiement de solutions numériques. Nous accompagnons les entreprises, les entrepreneurs, les organisations et les institutions dans leur transformation numérique, du conseil jusqu'à l'exploitation en production.",
+        "Roo! est une entreprise technologique spécialisée dans la conception, le développement et le déploiement de solutions numériques. Nous accompagnons les entreprises, les entrepreneurs, les organisations et les institutions dans leur transformation numérique, du conseil jusqu'à l'exploitation en production.",
       history:
-        "MUZAYA est née de la conviction que l'Afrique doit disposer de solutions numériques conçues pour ses propres réalités. Basée au Congo-Brazzaville, l'entreprise développe à la fois des produits numériques propres et des solutions sur mesure pour ses clients.",
+        "Roo! est née de la conviction que l'Afrique doit disposer de solutions numériques conçues pour ses propres réalités. Basée au Congo-Brazzaville, l'entreprise développe à la fois des produits numériques propres et des solutions sur mesure pour ses clients.",
       vision:
         "Devenir un acteur technologique reconnu en Afrique en proposant des solutions numériques accessibles, performantes, sécurisées et adaptées aux réalités du marché africain.",
       mission:
@@ -21,7 +21,7 @@ export function seedDatabase(): Database {
       commitment:
         "Nous croyons à un numérique africain construit localement : former des talents, créer des outils adaptés aux usages du continent et contribuer à l'émergence d'un écosystème technologique durable.",
       partnershipText:
-        "Entreprises, institutions, startups, investisseurs : construisons ensemble les services numériques dont l'Afrique a besoin. MUZAYA est ouverte aux partenariats technologiques, commerciaux et institutionnels.",
+        "Entreprises, institutions, startups, investisseurs : construisons ensemble les services numériques dont l'Afrique a besoin. Roo! est ouverte aux partenariats technologiques, commerciaux et institutionnels.",
     },
     solutions: [
       {
@@ -106,7 +106,7 @@ export function seedDatabase(): Database {
         screenshots: [],
         results: "",
         status: "en-cours",
-        client: "MUZAYA",
+        client: "Roo!",
         published: true,
       },
       {
@@ -121,7 +121,7 @@ export function seedDatabase(): Database {
         screenshots: [],
         results: "",
         status: "en-cours",
-        client: "MUZAYA",
+        client: "Roo!",
         published: true,
       },
       {
@@ -136,29 +136,29 @@ export function seedDatabase(): Database {
         screenshots: [],
         results: "",
         status: "en-cours",
-        client: "MUZAYA",
+        client: "Roo!",
         published: true,
       },
     ],
     articles: [
       {
         slug: "lancement-site-officiel-muzaya",
-        title: "MUZAYA lance son site officiel",
+        title: "Roo! lance son site officiel",
         excerpt:
           "Découvrez nos expertises, nos solutions et la façon de nous confier vos projets numériques.",
         content: [
-          "MUZAYA ouvre son site officiel. Il présente l'ensemble de nos domaines d'expertise, nos produits numériques et la manière de collaborer avec nous.",
+          "Roo! ouvre son site officiel. Il présente l'ensemble de nos domaines d'expertise, nos produits numériques et la manière de collaborer avec nous.",
           "## Ce que vous y trouverez",
           "- Nos expertises : applications web et mobiles, sites web, logiciels sur mesure, API, cloud et DevOps, conseil.\n- Nos solutions : ZAYOMA MALL, PharmaConnect et AKI-MUZA, avec leur statut réel.\n- Un formulaire pour démarrer un projet et recevoir une référence de suivi.",
           "## Et ensuite ?",
           "Nous publierons ici nos lancements de produits, nos conseils et nos actualités. Vous avez un projet ? Parlons-en.",
         ].join("\n\n"),
         category: "actualites",
-        tags: ["MUZAYA", "Lancement"],
+        tags: ["Roo!", "Lancement"],
         cover: "",
         seoTitle: "",
         seoDescription: "",
-        author: "Équipe MUZAYA",
+        author: "Équipe Roo!",
         published: true,
         publishedAt: now,
       },

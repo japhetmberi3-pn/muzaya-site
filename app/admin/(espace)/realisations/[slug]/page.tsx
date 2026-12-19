@@ -47,8 +47,8 @@ export default async function RealisationEdit({ params, searchParams }: PageProp
         </Card>
         <div className="space-y-6">
           <Card className="space-y-4">
-            <F label="Client" hint="« MUZAYA » pour un produit interne.">
-              <input name="client" defaultValue={r?.client ?? "MUZAYA"} className={inputCls} />
+            <F label="Client" hint="« Roo! » pour un produit interne.">
+              <input name="client" defaultValue={r?.client ?? "Roo!"} className={inputCls} />
             </F>
             <F label="Secteur d'activité">
               <input name="sector" defaultValue={r?.sector} className={inputCls} />

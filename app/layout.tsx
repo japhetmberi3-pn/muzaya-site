@@ -11,11 +11,11 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], displa
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "MUZAYA — Entreprise technologique au Congo | Applications, logiciels, API",
-    template: "%s | MUZAYA",
+    default: "Roo! — Entreprise technologique au Congo | Applications, logiciels, API",
+    template: "%s | Roo!",
   },
   description:
-    "MUZAYA, entreprise informatique au Congo-Brazzaville : développement web et mobile, logiciels sur mesure, API, cloud et DevOps. Innover • Connecter • Développer.",
+    "Roo! — entreprise informatique au Congo-Brazzaville : développement web et mobile, logiciels sur mesure, API, cloud et DevOps. Innover • Connecter • Développer.",
   keywords: [
     "entreprise informatique Congo",
     "développement web Congo",
@@ -26,16 +26,16 @@ export const metadata: Metadata = {
     "solutions numériques pour entreprises",
     "DevOps Brazzaville",
   ],
-  applicationName: "MUZAYA",
+  applicationName: "Roo!",
   alternates: { canonical: "/", languages: { "fr-FR": "/" } },
   openGraph: {
     type: "website",
     locale: site.locale,
-    siteName: "MUZAYA",
-    title: "MUZAYA — Innover • Connecter • Développer",
+    siteName: "Roo!",
+    title: "Roo! — Innover • Connecter • Développer",
     description: site.description,
   },
-  twitter: { card: "summary_large_image", title: "MUZAYA", description: site.description },
+  twitter: { card: "summary_large_image", title: "Roo!", description: site.description },
   robots: { index: true, follow: true },
 };
 

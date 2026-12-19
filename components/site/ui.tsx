@@ -4,12 +4,13 @@ import { Icon } from "./icons";
 import { FadeIn, WordReveal } from "./motion";
 import { Aurora, Spotlight } from "./fx";
 import { solutionStatusLabel } from "@/lib/content";
+import { BRAND, MARK_DOT, MARK_PATH, WORD_GRADIENT } from "@/lib/brand";
 import type { SolutionStatus } from "@/lib/types";
 
 export function Logo({ light = false, size = "md", tagline = false }: { light?: boolean; size?: "md" | "lg"; tagline?: boolean }) {
   const big = size === "lg";
   return (
-    <span className={`inline-flex items-center ${big ? "gap-4" : "gap-3"}`} aria-label="MUZAYA">
+    <span className={`inline-flex items-center ${big ? "gap-4" : "gap-3"}`} aria-label={BRAND}>
       <svg viewBox="0 0 32 32" className={`${big ? "size-14" : "size-10"} drop-shadow-[0_6px_18px_rgba(39,143,118,0.35)]`} aria-hidden="true">
         <defs>
           <linearGradient id={light ? "mz-logo-bg-l" : "mz-logo-bg-d"} x1="0" y1="0" x2="1" y2="1">
@@ -22,11 +23,16 @@ export function Logo({ light = false, size = "md", tagline = false }: { light?: 
           </linearGradient>
         </defs>
         <rect width="32" height="32" rx="9" fill={`url(#${light ? "mz-logo-bg-l" : "mz-logo-bg-d"})`} />
-        <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="url(#mz-logo-st)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="16" cy="17" r="1.6" fill="#6FBFAA" />
+        <path d={MARK_PATH} fill="none" stroke="url(#mz-logo-st)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#8FD3C1" />
       </svg>
       <span className="flex flex-col leading-none">
-        <span className={`font-display font-extrabold tracking-[0.16em] ${big ? "text-3xl" : "text-xl"} ${light ? "text-ivory" : "text-night"}`}>MUZAYA</span>
+        <span className={`font-display font-extrabold tracking-[-0.02em] ${big ? "text-[2.6rem]" : "text-[1.7rem]"}`}>
+          <span className="bg-clip-text pr-[0.02em] text-transparent" style={{ backgroundImage: WORD_GRADIENT[light ? "dark" : "light"] }}>
+            Roo
+          </span>
+          <span className={light ? "text-emerald-300 drop-shadow-[0_0_12px_rgba(111,191,170,0.5)]" : "text-emerald"}>!</span>
+        </span>
         {tagline && (
           <span className={`mt-1.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.28em] ${light ? "text-emerald-300" : "text-emerald"}`}>
             Innover · Connecter · Développer
@@ -130,7 +136,8 @@ export function PageHero({
             <stop offset="100%" stopColor="#278F76" stopOpacity="0.05" />
           </linearGradient>
         </defs>
-        <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="url(#ph-st)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={MARK_PATH} fill="none" stroke="url(#ph-st)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#6FBFAA" fillOpacity="0.25" />
       </svg>
       <Container className="relative">
         {breadcrumb && <FadeIn className="mb-8">{breadcrumb}</FadeIn>}

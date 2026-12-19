@@ -9,7 +9,7 @@ export function WhatsAppButton() {
       href={`https://wa.me/${site.contact.whatsapp}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Écrire à MUZAYA sur WhatsApp"
+      aria-label="Écrire à Roo! sur WhatsApp"
       className="fixed bottom-5 right-5 z-40 inline-flex size-14 items-center justify-center rounded-full bg-emerald text-white shadow-lift transition-transform hover:scale-105"
     >
       <Icon name="chat" className="size-6" />

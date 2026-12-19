@@ -9,7 +9,7 @@ import { budgets, delays, projectTypes } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Démarrer un projet — Demande de devis",
-  description: "Confiez votre projet d'application, de site web, de logiciel, d'API ou d'infrastructure à MUZAYA. Réponse rapide et référence de suivi.",
+  description: "Confiez votre projet d'application, de site web, de logiciel, d'API ou d'infrastructure à Roo! Réponse rapide et référence de suivi.",
   alternates: { canonical: "/demarrer-un-projet" },
 };
 

@@ -5,8 +5,8 @@ import { Icon } from "@/components/site/icons";
 import { ButtonLink, CheckList, Container, PageHero } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "Catalogue API — Intégrez les services MUZAYA",
-  description: "Les API publiques et commerciales de MUZAYA : description, fonctionnalités, documentation, conditions d'accès et tarifs.",
+  title: "Catalogue API — Intégrez les services Roo!",
+  description: "Les API publiques et commerciales de Roo! : description, fonctionnalités, documentation, conditions d'accès et tarifs.",
   alternates: { canonical: "/catalogue-api" },
 };
 
@@ -14,7 +14,7 @@ export default async function ApiCatalogPage() {
   const apis = await getApis();
   return (
     <>
-      <PageHero eyebrow="Développeurs & intégrateurs" title="Catalogue API MUZAYA" text="Connectez vos applications aux services de l'écosystème MUZAYA." />
+      <PageHero eyebrow="Développeurs & intégrateurs" title="Catalogue API Roo!" text="Connectez vos applications aux services de l'écosystème Roo!" />
       <Container className="py-16 sm:py-24">
         {apis.length === 0 ? (
           <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
@@ -32,7 +32,7 @@ export default async function ApiCatalogPage() {
             </div>
             <div className="rounded-3xl bg-night p-8 text-ivory sm:p-12">
               <h2 className="text-xl font-bold">Besoin d&apos;une API dès maintenant ?</h2>
-              <p className="mt-3 text-ivory/70">MUZAYA conçoit et intègre des API sur mesure :</p>
+              <p className="mt-3 text-ivory/70">Roo! conçoit et intègre des API sur mesure :</p>
               <div className="mt-6">
                 <CheckList light items={["API REST et services backend", "Intégration de paiements", "Authentification", "Synchronisation de plateformes"]} />
               </div>

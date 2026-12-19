@@ -10,6 +10,7 @@ import {
   useTransform,
   type Variants,
 } from "motion/react";
+import { BRAND, MARK_DOT, MARK_PATH, WORD_GRADIENT } from "@/lib/brand";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -360,11 +361,10 @@ export function Scribble({ children, className = "" }: { children: ReactNode; cl
 /* Logo                                                                */
 /* ------------------------------------------------------------------ */
 
-const M_PATH = "M8 22V10l8 7 8-7v12";
 
 /**
- * Monogramme MUZAYA animé : le « M » se trace au chargement,
- * puis réagit au survol (léger rebond + halo).
+ * Monogramme Roo! animé : le « R! » se trace au chargement, le point du « ! »
+ * claque à la fin, puis le logo réagit au survol (léger rebond + halo).
  */
 export function LogoMark({
   className = "size-9",
@@ -412,7 +412,7 @@ export function LogoMark({
         style={{ transformOrigin: "16px 16px" }}
       />
       <motion.path
-        d={M_PATH}
+        d={MARK_PATH}
         fill="none"
         stroke={`url(#${st})`}
         strokeWidth="2.8"
@@ -423,14 +423,14 @@ export function LogoMark({
         transition={{ duration: 1, delay: delay + 0.25, ease: "easeInOut" }}
       />
       <motion.circle
-        cx="16"
-        cy="17"
-        r="1.6"
-        fill="#6FBFAA"
-        initial={animateDraw ? { scale: 0 } : false}
-        animate={{ scale: 1 }}
-        transition={{ type: "spring", stiffness: 400, damping: 12, delay: delay + 1.1 }}
-        style={{ transformOrigin: "16px 17px" }}
+        cx={MARK_DOT.cx}
+        cy={MARK_DOT.cy}
+        r={MARK_DOT.r}
+        fill="#8FD3C1"
+        initial={animateDraw ? { scale: 0, y: -6 } : false}
+        animate={{ scale: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 420, damping: 11, delay: delay + 1.1 }}
+        style={{ transformOrigin: `${MARK_DOT.cx}px ${MARK_DOT.cy}px` }}
       />
     </motion.svg>
   );
@@ -439,29 +439,48 @@ export function LogoMark({
 /** Logo complet animé (monogramme + nom), pour l'en-tête. */
 export function AnimatedLogo({ light = false }: { light?: boolean }) {
   const reduce = useSafeReducedMotion();
-  const letters = "MUZAYA".split("");
+  const letters = BRAND.split("");
   return (
-    <motion.span className="group inline-flex items-center gap-3" aria-label="MUZAYA" initial="rest" whileHover="hover" animate="rest">
+    <motion.span className="group inline-flex items-center gap-3" aria-label={BRAND} initial="rest" whileHover="hover" animate="rest">
       <span className="logo-gloss inline-flex rounded-[28%] shadow-[0_8px_24px_-6px_rgba(39,143,118,0.6)]">
         <LogoMark className="size-11" light={light} />
       </span>
       <span className="flex flex-col leading-none">
-        <span className={`flex font-display text-xl font-extrabold tracking-[0.16em] transition-colors duration-300 ${light ? "text-ivory" : "text-night"}`}>
-          {letters.map((l, i) => (
-            <motion.span
-              key={`${reduce ? "s" : "l"}${i}`}
-              className="inline-block"
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.3 + i * 0.05, ease }}
-              variants={reduce ? undefined : { hover: { y: [0, -3, 0], transition: { duration: 0.35, delay: i * 0.04 } } }}
-            >
-              {l}
-            </motion.span>
-          ))}
-        </span>
-        <span className={`mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.28em] sm:block ${light ? "text-emerald-300" : "text-emerald"}`}>
-          Innover · Connecter · Développer
+        <span className="flex items-baseline font-display text-[1.95rem] font-extrabold tracking-[-0.02em]">
+          {letters.map((l, i) => {
+            const bang = l === "!";
+            const word = letters.length - 1; // lettres de « Roo » (sans le « ! »)
+            const grad = bang
+              ? undefined
+              : {
+                  backgroundImage: WORD_GRADIENT[light ? "dark" : "light"],
+                  backgroundSize: `${word * 100}% 100%`,
+                  backgroundPosition: `${word > 1 ? (i / (word - 1)) * 100 : 0}% 0`,
+                };
+            return (
+              <motion.span
+                key={`${reduce ? "s" : "l"}${i}`}
+                style={grad}
+                className={
+                  bang
+                    ? `inline-block ${light ? "text-emerald-300 drop-shadow-[0_0_10px_rgba(111,191,170,0.55)]" : "text-emerald"}`
+                    : "inline-block bg-clip-text text-transparent"
+                }
+                initial={reduce ? false : bang ? { opacity: 0, y: -14, scale: 0.4 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={bang ? { type: "spring", stiffness: 500, damping: 12, delay: 0.55 } : { duration: 0.4, delay: 0.3 + i * 0.06, ease }}
+                variants={
+                  reduce
+                    ? undefined
+                    : bang
+                      ? { hover: { y: [0, -7, 0], rotate: [0, 12, 0], transition: { duration: 0.45, delay: 0.12 } } }
+                      : { hover: { y: [0, -3, 0], transition: { duration: 0.35, delay: i * 0.04 } } }
+                }
+              >
+                {l}
+              </motion.span>
+            );
+          })}
         </span>
       </span>
     </motion.span>

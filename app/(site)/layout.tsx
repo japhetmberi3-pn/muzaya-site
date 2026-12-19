@@ -7,7 +7,7 @@ import { MotionProvider } from "@/components/site/motion";
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "MUZAYA",
+  name: "Roo!",
   url: site.url,
   logo: `${site.url}/icon.svg`,
   slogan: site.signature,

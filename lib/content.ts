@@ -25,7 +25,7 @@ export const services: Service[] = [
     icon: "web",
     title: "Développement d'applications web",
     short: "Applications de gestion, plateformes, marketplaces et SaaS sur mesure.",
-    intro: "MUZAYA développe des applications web modernes, rapides et sécurisées, adaptées aux besoins et aux processus des entreprises.",
+    intro: "Roo! développe des applications web modernes, rapides et sécurisées, adaptées aux besoins et aux processus des entreprises.",
     groupLabel: "Exemples",
     items: [
       "Applications de gestion",
@@ -139,7 +139,7 @@ export const services: Service[] = [
     icon: "software",
     title: "Logiciels sur mesure",
     short: "ERP, CRM, facturation, stocks : vos processus, numérisés.",
-    intro: "MUZAYA conçoit des logiciels adaptés aux processus internes des organisations, pour gagner en efficacité et en visibilité.",
+    intro: "Roo! conçoit des logiciels adaptés aux processus internes des organisations, pour gagner en efficacité et en visibilité.",
     groupLabel: "Exemples",
     items: [
       "ERP",
@@ -178,7 +178,7 @@ export const services: Service[] = [
     title: "API et intégration de systèmes",
     short: "API REST, paiements, authentification et synchronisation de plateformes.",
     intro: "Nous connectons vos applications entre elles et avec les services dont elles ont besoin : paiement, authentification, échange de données.",
-    groupLabel: "MUZAYA propose",
+    groupLabel: "Roo! propose",
     items: [
       "Développement d'API REST",
       "Conception de services backend",
@@ -236,7 +236,7 @@ export const services: Service[] = [
     icon: "consulting",
     title: "Conseil et transformation numérique",
     short: "Analyse des besoins, choix technologiques et digitalisation.",
-    intro: "MUZAYA accompagne les organisations à chaque étape de leur transformation numérique, de l'analyse au déploiement.",
+    intro: "Roo! accompagne les organisations à chaque étape de leur transformation numérique, de l'analyse au déploiement.",
     groupLabel: "Accompagnement",
     items: [
       "Analyse des besoins",
@@ -348,7 +348,7 @@ export const portfolioCategories = [
 ] as const;
 
 export const articleCategories = [
-  { key: "actualites", label: "Actualités MUZAYA" },
+  { key: "actualites", label: "Actualités Roo!" },
   { key: "innovation", label: "Innovation technologique" },
   { key: "lancements", label: "Lancement de produits" },
   { key: "transformation", label: "Transformation numérique" },

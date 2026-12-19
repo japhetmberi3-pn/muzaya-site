@@ -235,7 +235,7 @@ export async function saveRealisation(form: FormData) {
       screenshots: lines(form, "screenshots"),
       results: str(form, "results", 2000),
       status: form.get("status") === "livre" ? "livre" : "en-cours",
-      client: str(form, "client", 120) || "MUZAYA",
+      client: str(form, "client", 120) || "Roo!",
       published: bool(form, "published"),
     };
     if (existing) Object.assign(existing, data);

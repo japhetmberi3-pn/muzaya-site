@@ -6,7 +6,7 @@ import { PortfolioGrid } from "@/components/site/portfolio";
 
 export const metadata: Metadata = {
   title: "Réalisations et portfolio",
-  description: "Applications web et mobiles, sites, logiciels et intégrations API réalisés ou en cours de développement par MUZAYA.",
+  description: "Applications web et mobiles, sites, logiciels et intégrations API réalisés ou en cours de développement par Roo!",
   alternates: { canonical: "/realisations" },
 };
 
@@ -23,7 +23,7 @@ export default async function RealisationsPage() {
         <ExperienceSection heading={false} />
       </Container>
       <Container className="pb-16 sm:pb-24">
-        <SectionHeading eyebrow="Nos produits" title="Les projets MUZAYA en détail" />
+        <SectionHeading eyebrow="Nos produits" title="Les projets Roo! en détail" />
         <div className="mt-10">
           <PortfolioGrid items={items} />
         </div>

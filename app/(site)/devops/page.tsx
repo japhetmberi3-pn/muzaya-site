@@ -7,7 +7,7 @@ import { Reveal } from "@/components/site/motion";
 export const metadata: Metadata = {
   title: "Pôle DevOps, Cloud & Infrastructure",
   description:
-    "Docker, Kubernetes, CI/CD, Terraform, Ansible, supervision Prometheus/Grafana, DevSecOps et maintenance : MUZAYA prend en charge l'infrastructure de vos applications.",
+    "Docker, Kubernetes, CI/CD, Terraform, Ansible, supervision Prometheus/Grafana, DevSecOps et maintenance : Roo! prend en charge l'infrastructure de vos applications.",
   alternates: { canonical: "/devops" },
 };
 
@@ -32,7 +32,7 @@ export default function DevopsPage() {
           <SectionHeading
             eyebrow="Services DevOps"
             title="Sept domaines maîtrisés"
-            text="MUZAYA ne vend pas uniquement le développement d'une application : nous pouvons aussi prendre en charge son infrastructure, son automatisation, sa surveillance et sa maintenance."
+            text="Roo! ne vend pas uniquement le développement d'une application : nous pouvons aussi prendre en charge son infrastructure, son automatisation, sa surveillance et sa maintenance."
           />
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {devopsDomains.map((d, i) => (

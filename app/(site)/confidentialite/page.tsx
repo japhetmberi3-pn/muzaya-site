@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <Container className="max-w-3xl py-16">
         <div className="prose-muzaya rounded-3xl bg-white p-8 shadow-soft sm:p-12">
           <h2>Données collectées</h2>
-          <p>Via les formulaires « Démarrer un projet » et « Contact », MUZAYA collecte : nom, organisation, e-mail, téléphone, description du besoin, budget et délai indicatifs, et la pièce jointe éventuelle.</p>
+          <p>Via les formulaires « Démarrer un projet » et « Contact », Roo! collecte : nom, organisation, e-mail, téléphone, description du besoin, budget et délai indicatifs, et la pièce jointe éventuelle.</p>
           <h2>Finalités</h2>
           <ul>
             <li>Traiter votre demande et vous recontacter ;</li>
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
           <h2>Cookies</h2>
           <p>Le site public n&apos;utilise aucun cookie publicitaire ni de mesure d&apos;audience à ce jour. Seul un cookie technique de session est déposé dans l&apos;espace d&apos;administration réservé à l&apos;équipe. Si un outil de mesure d&apos;audience est ajouté, un bandeau de consentement sera mis en place.</p>
           <h2>Sécurité</h2>
-          <p>Les échanges sont chiffrés (HTTPS). L&apos;accès aux demandes est réservé aux membres habilités de l&apos;équipe MUZAYA.</p>
+          <p>Les échanges sont chiffrés (HTTPS). L&apos;accès aux demandes est réservé aux membres habilités de l&apos;équipe Roo!</p>
           <h2>Vos droits</h2>
           <p>
             Vous pouvez demander l&apos;accès, la rectification ou la suppression de vos données en écrivant à <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.

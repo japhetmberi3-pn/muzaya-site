@@ -208,7 +208,7 @@ export default async function HomePage() {
               >
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald">Développeurs</p>
-                  <h3 className="mt-3 text-lg font-bold">Catalogue API MUZAYA</h3>
+                  <h3 className="mt-3 text-lg font-bold">Catalogue API Roo!</h3>
                   <p className="mt-2 text-sm text-ink/75">Intégrez nos services à vos applications.</p>
                 </div>
                 <Icon name="arrow" className="mt-6 size-5 text-emerald transition-transform group-hover:translate-x-1.5" />
@@ -258,13 +258,13 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Pourquoi MUZAYA + méthode */}
+      {/* Pourquoi Roo! + méthode */}
       <section className="py-24 sm:py-32">
         <Container>
           <Reveal>
             <SectionHeading
               center
-              eyebrow="Pourquoi MUZAYA ?"
+              eyebrow="Pourquoi Roo! ?"
               title="Un partenaire technique, pas seulement une agence"
               text="Nous concevons, développons, déployons et faisons évoluer vos solutions, avec des engagements clairs et tenus."
             />
@@ -315,7 +315,7 @@ export default async function HomePage() {
             <SectionHeading eyebrow="Qui sommes-nous" title="Transformer vos idées en solutions concrètes" />
             <p className="mt-6 text-lg leading-relaxed text-ink/80">{texts.aboutShort}</p>
             <ButtonLink href="/a-propos" className="mt-8">
-              Découvrir MUZAYA <Icon name="arrow" className="size-4" />
+              Découvrir Roo! <Icon name="arrow" className="size-4" />
             </ButtonLink>
           </Reveal>
           <Stagger className="grid gap-4 sm:grid-cols-2" gap={0.12}>
@@ -396,7 +396,7 @@ export default async function HomePage() {
           <Container>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <Reveal>
-                <SectionHeading eyebrow="Actualités" title="Les dernières nouvelles de MUZAYA" />
+                <SectionHeading eyebrow="Actualités" title="Les dernières nouvelles de Roo!" />
               </Reveal>
               <ButtonLink href="/actualites" variant="ghost" className="self-start md:self-auto">
                 Toutes les actualités <Icon name="arrow" className="size-4" />

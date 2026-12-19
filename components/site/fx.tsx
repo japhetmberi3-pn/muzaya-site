@@ -2,10 +2,10 @@
 
 import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BRAND, MARK_DOT, MARK_PATH } from "@/lib/brand";
 import { introDelay, LogoMark, useSafeReducedMotion } from "./motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const M_PATH = "M8 22V10l8 7 8-7v12";
 
 
 /* ------------------------------------------------------------------ */
@@ -30,9 +30,13 @@ export function IntroSplash() {
             </linearGradient>
           </defs>
           <rect width="32" height="32" rx="9" fill="url(#intro-bg)" stroke="#278F76" strokeOpacity="0.5" strokeWidth="0.4" />
-          <path d={M_PATH} fill="none" stroke="url(#intro-st)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={MARK_PATH} pathLength={1} fill="none" stroke="url(#intro-st)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle className="intro-dot" cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#8FD3C1" />
         </svg>
-        <p className="intro-word">MUZAYA</p>
+        <p className="intro-word" aria-label={BRAND}>
+          <span className="intro-roo">Roo</span>
+          <span className="intro-bang">!</span>
+        </p>
         <p className="intro-tag">Innover · Connecter · Développer</p>
       </div>
     </>
@@ -418,9 +422,9 @@ export function BrandScroll() {
                 </g>
               ))}
               <rect width="32" height="32" rx="9" fill="url(#bs-bg)" stroke="#278F76" strokeOpacity="0.6" strokeWidth="0.3" />
-              <path d={M_PATH} fill="none" stroke="#F5F3EE" strokeOpacity="0.08" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={MARK_PATH} fill="none" stroke="#F5F3EE" strokeOpacity="0.08" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
               <motion.path
-                d={M_PATH}
+                d={MARK_PATH}
                 fill="none"
                 stroke="url(#bs-st)"
                 strokeWidth="2.8"
@@ -428,7 +432,7 @@ export function BrandScroll() {
                 strokeLinejoin="round"
                 style={{ pathLength: draw }}
               />
-              <motion.circle cx="16" cy="17" r="1.6" fill="#B8E3D7" style={{ scale: dot, opacity: dot }} />
+              <motion.circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#B8E3D7" style={{ scale: dot, opacity: dot, transformOrigin: `${MARK_DOT.cx}px ${MARK_DOT.cy}px` }} />
             </motion.svg>
           </div>
 

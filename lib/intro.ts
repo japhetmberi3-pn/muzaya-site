@@ -6,5 +6,7 @@
  * - intro déjà vue, arrivée sur une autre page, ou animations réduites → masquée tout de suite ;
  * - sinon elle se joue, puis elle est masquée pour le reste de la session
  *   (y compris en revenant sur l'accueil par un lien interne).
+ * - garde `__mzIntro` : Next peut réexécuter le script à l'hydratation ; sans elle,
+ *   ce second passage croirait l'intro déjà vue et la couperait au bout d'une seconde.
  */
-export const introScript = `try{var h=function(){if(document.getElementById("mz-intro-off"))return;var s=document.createElement("style");s.id="mz-intro-off";s.textContent=".intro{display:none!important}";document.head.appendChild(s)};var seen=sessionStorage.getItem("mz-intro");var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;sessionStorage.setItem("mz-intro","1");if(seen||reduce||location.pathname!=="/"){window.__mzIntro=false;h()}else{window.__mzIntro=true;setTimeout(h,3200)}}catch(e){}`;
+export const introScript = `try{if(window.__mzIntro===undefined){var h=function(){if(document.getElementById("mz-intro-off"))return;var s=document.createElement("style");s.id="mz-intro-off";s.textContent=".intro{display:none!important}";document.head.appendChild(s)};var seen=sessionStorage.getItem("mz-intro");var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;sessionStorage.setItem("mz-intro","1");if(seen||reduce||location.pathname!=="/"){window.__mzIntro=false;h()}else{window.__mzIntro=true;setTimeout(h,3200)}}}catch(e){}`;

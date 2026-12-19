@@ -1,11 +1,11 @@
 // Informations institutionnelles. Les champs vides ne sont pas affichés :
 // renseignez-les uniquement lorsqu'ils sont officiellement validés.
 export const site = {
-  name: "MUZAYA",
+  name: "Roo!",
   signature: "Innover • Connecter • Développer",
   slogan: "Construire aujourd'hui les solutions numériques de demain.",
   description:
-    "MUZAYA conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
+    "Roo! conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "fr_FR",
   country: "Congo-Brazzaville",

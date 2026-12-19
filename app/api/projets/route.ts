@@ -62,7 +62,7 @@ export async function POST(req: Request) {
   const mails = [
     sendMail({
       to: request.email,
-      subject: `Votre demande ${request.reference} a bien été reçue — MUZAYA`,
+      subject: `Votre demande ${request.reference} a bien été reçue — Roo!`,
       text: `Bonjour ${request.name},\n\nNous avons bien reçu votre demande de projet « ${request.type} ».\nVotre référence de suivi : ${request.reference}\n\nUn membre de notre équipe vous recontacte rapidement.\n\n${site.name} — ${site.signature}\n${site.url}`,
     }),
     sendMail({

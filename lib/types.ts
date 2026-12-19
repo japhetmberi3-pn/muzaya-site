@@ -29,7 +29,7 @@ export type Realisation = {
   screenshots: string[];
   results: string; // vide si aucun résultat mesurable n'est disponible
   status: "en-cours" | "livre";
-  client: string; // "MUZAYA" pour un produit interne ; un client seulement avec son autorisation
+  client: string; // "Roo!" pour un produit interne ; un client seulement avec son autorisation
   published: boolean;
 };
 

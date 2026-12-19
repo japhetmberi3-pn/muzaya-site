@@ -12,7 +12,7 @@ export default function LegalPage() {
         <div className="prose-muzaya rounded-3xl bg-white p-8 shadow-soft sm:p-12">
           <h2>Éditeur du site</h2>
           <p>
-            MUZAYA — {site.contact.address || site.contact.city}
+            Roo! — {site.contact.address || site.contact.city}
             <br />
             Forme juridique, capital, numéro RCCM et NIU : <em>à compléter lors de la validation officielle.</em>
             <br />
@@ -26,10 +26,10 @@ export default function LegalPage() {
           <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com.</p>
           <h2>Propriété intellectuelle</h2>
           <p>
-            L&apos;ensemble des contenus de ce site (textes, logos, visuels, marques ZAYOMA MALL, PharmaConnect et AKI-MUZA) est la propriété de MUZAYA. Toute reproduction sans autorisation écrite est interdite.
+            L&apos;ensemble des contenus de ce site (textes, logos, visuels, marques ZAYOMA MALL, PharmaConnect et AKI-MUZA) est la propriété de Roo! Toute reproduction sans autorisation écrite est interdite.
           </p>
           <h2>Responsabilité</h2>
-          <p>MUZAYA s&apos;efforce d&apos;assurer l&apos;exactitude des informations publiées, sans pouvoir garantir l&apos;absence d&apos;erreur. Les liens vers des sites tiers n&apos;engagent pas MUZAYA.</p>
+          <p>Roo! s&apos;efforce d&apos;assurer l&apos;exactitude des informations publiées, sans pouvoir garantir l&apos;absence d&apos;erreur. Les liens vers des sites tiers n&apos;engagent pas Roo!</p>
         </div>
       </Container>
     </>

@@ -6,7 +6,7 @@ import { Reveal } from "@/components/site/motion";
 
 export const metadata: Metadata = {
   title: "Nos solutions — ZAYOMA MALL, PharmaConnect, AKI-MUZA",
-  description: "Les produits numériques de l'écosystème MUZAYA pour le commerce, la santé et l'agriculture, avec leur statut réel.",
+  description: "Les produits numériques de l'écosystème Roo! pour le commerce, la santé et l'agriculture, avec leur statut réel.",
   alternates: { canonical: "/solutions" },
 };
 
@@ -15,9 +15,9 @@ export default async function SolutionsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Écosystème MUZAYA"
+        eyebrow="Écosystème Roo!"
         title="Nos solutions numériques"
-        text="Des produits conçus et développés par MUZAYA. Ils se distinguent des prestations que nous réalisons pour nos clients, présentées dans nos réalisations."
+        text="Des produits conçus et développés par Roo! Ils se distinguent des prestations que nous réalisons pour nos clients, présentées dans nos réalisations."
       />
       <Container className="py-20 sm:py-28">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

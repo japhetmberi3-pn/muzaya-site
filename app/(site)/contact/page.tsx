@@ -8,7 +8,7 @@ import { ContactForm } from "@/components/site/forms";
 
 export const metadata: Metadata = {
   title: "Contact et partenariats",
-  description: "Contactez MUZAYA pour une demande commerciale, un partenariat ou toute question. Brazzaville, Congo.",
+  description: "Contactez Roo! pour une demande commerciale, un partenariat ou toute question. Brazzaville, Congo.",
   alternates: { canonical: "/contact" },
 };
 

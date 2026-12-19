@@ -7,8 +7,8 @@ import { ButtonLink, Container, Eyebrow, PageHero, SectionHeading } from "@/comp
 import { Reveal } from "@/components/site/motion";
 
 export const metadata: Metadata = {
-  title: "À propos de MUZAYA",
-  description: "Histoire, vision, mission et valeurs de MUZAYA, entreprise technologique engagée pour le développement numérique africain.",
+  title: "À propos de Roo!",
+  description: "Histoire, vision, mission et valeurs de Roo! — entreprise technologique engagée pour le développement numérique africain.",
   alternates: { canonical: "/a-propos" },
 };
 
@@ -25,7 +25,7 @@ export default async function AboutPage() {
 
       <Container className="grid gap-14 py-20 sm:py-28 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
-          <SectionHeading eyebrow="Notre histoire" title="Pourquoi MUZAYA existe" />
+          <SectionHeading eyebrow="Notre histoire" title="Pourquoi Roo! existe" />
         </Reveal>
         <Reveal delay={0.08}>
           <p className="text-lg leading-relaxed text-ink/85">{t.history}</p>
@@ -67,7 +67,7 @@ export default async function AboutPage() {
 
       <section className="bg-ivory-200/60 py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Équipe" title="Les femmes et les hommes de MUZAYA" />
+          <SectionHeading eyebrow="Équipe" title="Les femmes et les hommes de Roo!" />
           {team.length === 0 ? (
             <p className="mt-8 max-w-2xl rounded-3xl bg-white p-8 text-ink/75 shadow-soft">
               La présentation de l&apos;équipe dirigeante et de l&apos;équipe technique sera publiée prochainement, avec les profils validés par leurs titulaires.
