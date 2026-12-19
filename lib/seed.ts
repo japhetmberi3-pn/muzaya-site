@@ -142,7 +142,7 @@ export function seedDatabase(): Database {
     ],
     articles: [
       {
-        slug: "lancement-site-officiel-muzaya",
+        slug: "lancement-site-officiel-roo",
         title: "Roo! lance son site officiel",
         excerpt:
           "Découvrez nos expertises, nos solutions et la façon de nous confier vos projets numériques.",

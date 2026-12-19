@@ -12,7 +12,7 @@ const orgJsonLd = {
   logo: `${site.url}/icon.svg`,
   slogan: site.signature,
   description: site.description,
-  email: site.contact.email,
+  ...(site.contact.email ? { email: site.contact.email } : {}),
   ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
   address: { "@type": "PostalAddress", addressLocality: "Brazzaville", addressCountry: "CG" },
   areaServed: ["CG", "Afrique"],

@@ -1,6 +1,6 @@
-# MUZAYA — site officiel
+# Roo! — site officiel
 
-Site institutionnel et commercial de MUZAYA (Next.js 16, TypeScript, Tailwind CSS 4, Motion).
+Site institutionnel et commercial de Roo! (Next.js 16, TypeScript, Tailwind CSS 4, Motion).
 **Innover • Connecter • Développer**
 
 ## Démarrer
@@ -12,14 +12,14 @@ npm run dev                  # http://localhost:3000
 ```
 
 Back-office : http://localhost:3000/admin
-En développement, sans `ADMIN_EMAIL`, le premier compte est `admin@muzaya.com` / `muzaya-admin`.
+En développement, sans `ADMIN_EMAIL`, le premier compte est `admin@roo.local` / `roo-admin`.
 Il est créé à la première connexion. En production, `SESSION_SECRET`, `ADMIN_EMAIL` et `ADMIN_PASSWORD` sont obligatoires.
 
 ## Pages publiques
 
 | Route | Contenu |
 |---|---|
-| `/` | Hero, expertises, solutions, pourquoi MUZAYA, à propos, réalisations, actualités, partenariats, contact |
+| `/` | Hero, expertises, solutions, pourquoi Roo!, à propos, réalisations, actualités, partenariats, contact |
 | `/services` | Les 7 domaines d'expertise |
 | `/devops` | Pôle DevOps, Cloud & Infrastructure et ses 4 offres |
 | `/solutions`, `/solutions/[slug]` | ZAYOMA MALL, PharmaConnect, AKI-MUZA, avec leur statut réel |
@@ -68,4 +68,4 @@ E-mails : SMTP via les variables `SMTP_*`. Sans SMTP, ils sont écrits dans `dat
 - Mentions légales : forme juridique, RCCM, NIU, directeur de la publication.
 - Équipe dans `app/(site)/a-propos/page.tsx`, avec uniquement des profils validés.
 - Captures d'écran des solutions, via Back-office › Images.
-# muzaya-site
+# roo-site

@@ -7,7 +7,7 @@ type Mail = { to: string; subject: string; text: string; replyTo?: string };
 
 /** Envoie un e-mail via SMTP, ou l'écrit dans data/outbox.log si SMTP n'est pas configuré. */
 export async function sendMail(mail: Mail) {
-  const from = process.env.MAIL_FROM ?? "Roo! <contact@muzaya.com>";
+  const from = process.env.MAIL_FROM ?? "Roo! <no-reply@localhost>";
   if (!process.env.SMTP_HOST) {
     await fs.mkdir(DATA_DIR, { recursive: true });
     const entry = `--- ${new Date().toISOString()}\nDe: ${from}\nÀ: ${mail.to}\nObjet: ${mail.subject}\n\n${mail.text}\n\n`;
@@ -24,5 +24,5 @@ export async function sendMail(mail: Mail) {
 }
 
 export function salesEmail() {
-  return process.env.SALES_EMAIL ?? "commercial@muzaya.com";
+  return process.env.SALES_EMAIL ?? "commercial@localhost";
 }

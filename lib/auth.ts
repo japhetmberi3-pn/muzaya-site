@@ -8,7 +8,7 @@ import type { Role, User } from "./types";
 export const SESSION_COOKIE = "mz_session";
 const SESSION_HOURS = 12;
 
-export const DEV_ADMIN = { email: "admin@muzaya.com", password: "muzaya-admin" };
+export const DEV_ADMIN = { email: "admin@roo.local", password: "roo-admin" };
 
 function secret() {
   const s = process.env.SESSION_SECRET;
@@ -16,7 +16,7 @@ function secret() {
   if (process.env.NODE_ENV === "production") {
     throw new Error("SESSION_SECRET (16+ caractères) est obligatoire en production.");
   }
-  return "dev-only-secret-muzaya-change-me";
+  return "dev-only-secret-roo-change-me";
 }
 
 export function hashPassword(password: string) {

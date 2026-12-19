@@ -10,14 +10,16 @@ export const site = {
   locale: "fr_FR",
   country: "Congo-Brazzaville",
   contact: {
-    email: "contact@muzaya.com",
+    // Adresse de contact affichée : NEXT_PUBLIC_CONTACT_EMAIL (ex. contact@votre-domaine).
+    // Vide → non affichée ; les visiteurs passent par le formulaire et WhatsApp.
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
     phone: "", // ex. "+242 06 000 00 00"
     whatsapp: "", // numéro international sans "+", ex. "242060000000"
     address: "", // adresse du siège, lorsqu'elle sera officielle
     city: "Brazzaville, Congo",
   },
   social: [
-    // { label: "LinkedIn", href: "https://www.linkedin.com/company/muzaya" },
+    // { label: "LinkedIn", href: "https://www.linkedin.com/company/votre-page" },
   ] as { label: string; href: string }[],
 };
 

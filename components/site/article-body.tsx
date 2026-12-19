@@ -4,7 +4,7 @@ import { Fragment } from "react";
 export function ArticleBody({ content }: { content: string }) {
   const blocks = content.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   return (
-    <div className="prose-muzaya text-[17px] text-night/85">
+    <div className="prose-roo text-[17px] text-night/85">
       {blocks.map((b, i) => {
         if (b.startsWith("### ")) return <h3 key={i}>{b.slice(4)}</h3>;
         if (b.startsWith("## ")) return <h2 key={i}>{b.slice(3)}</h2>;

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { Container, PageHero } from "@/components/site/ui";
@@ -9,14 +10,15 @@ export default function LegalPage() {
     <>
       <PageHero eyebrow="Informations légales" title="Mentions légales" />
       <Container className="max-w-3xl py-16">
-        <div className="prose-muzaya rounded-3xl bg-white p-8 shadow-soft sm:p-12">
+        <div className="prose-roo rounded-3xl bg-white p-8 shadow-soft sm:p-12">
           <h2>Éditeur du site</h2>
           <p>
             Roo! — {site.contact.address || site.contact.city}
             <br />
             Forme juridique, capital, numéro RCCM et NIU : <em>à compléter lors de la validation officielle.</em>
             <br />
-            Contact : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            Contact :{" "}
+            {site.contact.email ? <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> : <Link href="/contact">formulaire de contact</Link>}
           </p>
           <h2>Directeur de la publication</h2>
           <p>

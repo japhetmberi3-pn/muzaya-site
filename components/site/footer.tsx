@@ -53,12 +53,21 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-semibold text-ivory">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm text-ivory/60">
-            <li>
-              <a className="inline-flex items-center gap-2 hover:text-ivory" href={`mailto:${contact.email}`}>
-                <Icon name="mail" className="size-4 text-emerald-300" />
-                {contact.email}
-              </a>
-            </li>
+            {contact.email ? (
+              <li>
+                <a className="inline-flex items-center gap-2 hover:text-ivory" href={`mailto:${contact.email}`}>
+                  <Icon name="mail" className="size-4 text-emerald-300" />
+                  {contact.email}
+                </a>
+              </li>
+            ) : (
+              <li>
+                <Link className="inline-flex items-center gap-2 hover:text-ivory" href="/contact">
+                  <Icon name="mail" className="size-4 text-emerald-300" />
+                  Écrivez-nous
+                </Link>
+              </li>
+            )}
             {contact.phone && (
               <li>
                 <a className="inline-flex items-center gap-2 hover:text-ivory" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
