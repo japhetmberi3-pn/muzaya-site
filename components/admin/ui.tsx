@@ -30,18 +30,7 @@ export function F({ label, children, hint }: { label: string; children: ReactNod
   );
 }
 
-export function Submit({ children = "Enregistrer", danger = false }: { children?: ReactNode; danger?: boolean }) {
-  return (
-    <button
-      type="submit"
-      className={`inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition ${
-        danger ? "bg-red-50 text-red-700 hover:bg-red-100" : "bg-emerald text-white hover:bg-emerald-700"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
+export { Submit } from "./submit";
 
 export function LinkButton({ href, children }: { href: string; children: ReactNode }) {
   return (

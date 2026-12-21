@@ -184,8 +184,9 @@ export function ScreenshotPlaceholder({ name }: { name: string }) {
 /** Squelette affiché pendant qu'une page dépendant de l'URL se charge (navigation instantanée). */
 export function PageShell() {
   return (
-    <section className="relative min-h-[70svh] overflow-hidden bg-night-900 pb-24 pt-36 sm:pt-44" aria-busy="true">
+    <section className="relative min-h-[70svh] overflow-hidden bg-graphite pb-24 pt-36 sm:pt-44" aria-busy="true">
       <Container>
+        <span className="sr-only">Chargement de la page…</span>
         <div className="h-4 w-40 animate-pulse rounded-full bg-ivory/10" />
         <div className="mt-8 h-14 max-w-xl animate-pulse rounded-2xl bg-ivory/10" />
         <div className="mt-6 h-5 max-w-2xl animate-pulse rounded-full bg-ivory/10" />

@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope, Oswald } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
 import { site } from "@/lib/site";
 import { introScript } from "@/lib/intro";
+import { NavProgress } from "@/components/nav-progress";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -50,6 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important;filter:none!important}.intro{display:none!important}`}</style>
         </noscript>
+        <Suspense fallback={null}>
+          <NavProgress />
+        </Suspense>
         {children}
         <Script id="mz-intro" strategy="beforeInteractive">
           {introScript}

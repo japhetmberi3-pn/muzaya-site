@@ -104,8 +104,10 @@ function SubmitButton({ sending, children }: { sending: boolean; children: React
     <button
       type="submit"
       disabled={sending}
-      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald px-6 py-4 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-emerald-700 disabled:opacity-60 sm:w-auto"
+      aria-busy={sending}
+      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald px-6 py-4 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-emerald-700 disabled:cursor-wait disabled:opacity-80 sm:w-auto"
     >
+      {sending && <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />}
       {sending ? "Envoi en cours…" : children}
       {!sending && <Icon name="arrow" className="size-4" />}
     </button>
