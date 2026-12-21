@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { MARK_DOT, MARK_PATH } from "@/lib/brand";
 import { getArticles, getRealisations, getSolutions, getTexts } from "@/lib/data";
 import { homeFaq, process, serviceHref, services, values } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
@@ -20,6 +21,7 @@ import {
 import { ArticleCard, SolutionCard } from "@/components/site/cards";
 import { ExperienceSection } from "@/components/site/experience";
 import { Faq } from "@/components/site/faq";
+import { Contours } from "@/components/site/contours";
 import { Aurora, BrandScroll, CountUp, HeroLogo, IntroSplash, SpotCard, Spotlight } from "@/components/site/fx";
 
 const promises = [
@@ -56,9 +58,9 @@ export default async function HomePage() {
       <IntroSplash />
 
       {/* Hero */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-night-900 text-ivory">
-        <Aurora />
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
+      <section className="bg-graphite relative flex min-h-[100svh] items-center overflow-hidden text-ivory">
+        <Contours />
+        <Aurora className="opacity-40" />
         <Spotlight />
         <Container className="relative grid items-center gap-10 pb-24 pt-32 sm:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-28">
           <div>
@@ -68,7 +70,7 @@ export default async function HomePage() {
                 Basés à Brazzaville · au service de l&apos;Afrique
               </p>
             </FadeIn>
-            <h1 className="text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[76px]">
+            <h1 className="font-condensed text-[3.1rem] font-semibold uppercase leading-[0.98] tracking-[-0.005em] sm:text-7xl lg:text-[80px]">
               <WordReveal text={texts.heroTitle} delay={0.1} afterIntro highlight={["numériques", "demain"]} />
             </h1>
             <FadeIn delay={0.55} afterIntro>
@@ -332,7 +334,8 @@ export default async function HomePage() {
             <StaggerItem className="sm:row-span-2">
               <div className="relative h-full overflow-hidden rounded-3xl bg-night p-8 text-ivory">
                 <svg viewBox="0 0 32 32" className="absolute -bottom-8 -right-8 size-40 opacity-10" aria-hidden="true">
-                  <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#6FBFAA" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={MARK_PATH} fill="none" stroke="#6FBFAA" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#6FBFAA" />
                 </svg>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">Vision</p>
                 <p className="relative mt-4 font-display text-xl font-semibold leading-snug">{texts.vision}</p>
@@ -450,7 +453,8 @@ export default async function HomePage() {
               <div className="bg-grid absolute inset-0 opacity-50" />
               <Parallax className="absolute -right-10 -top-10" amount={30}>
                 <svg viewBox="0 0 32 32" className="size-72 opacity-15" aria-hidden="true">
-                  <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={MARK_PATH} fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#FFFFFF" />
                 </svg>
               </Parallax>
               <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
@@ -480,9 +484,9 @@ export default async function HomePage() {
           <Reveal>
             <span className="logo-gloss mx-auto mb-8 inline-flex rounded-[28%] shadow-[0_30px_70px_-15px_rgba(39,143,118,0.8)] ring-1 ring-emerald-300/40">
               <svg viewBox="0 0 32 32" className="size-20 sm:size-24" aria-hidden="true">
-                <rect width="32" height="32" rx="9" fill="#1F3A7A" />
-                <path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#6FBFAA" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="16" cy="17" r="1.6" fill="#B8E3D7" />
+                <rect width="32" height="32" rx="9" fill="#33373B" />
+                <path d={MARK_PATH} fill="none" stroke="#6FBFAA" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#E3C27A" />
               </svg>
             </span>
             <p className="text-sm font-medium text-emerald-300">Un message, un appel, un café ?</p>

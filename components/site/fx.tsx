@@ -4,6 +4,7 @@ import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTr
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BRAND, MARK_DOT, MARK_PATH } from "@/lib/brand";
 import { introDelay, LogoMark, useSafeReducedMotion } from "./motion";
+import { Contours } from "./contours";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,8 +22,8 @@ export function IntroSplash() {
         <svg viewBox="0 0 32 32" className="intro-mark">
           <defs>
             <linearGradient id="intro-bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#2C4A94" />
-              <stop offset="100%" stopColor="#16295A" />
+              <stop offset="0%" stopColor="#43484D" />
+              <stop offset="100%" stopColor="#232629" />
             </linearGradient>
             <linearGradient id="intro-st" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#6FBFAA" />
@@ -31,7 +32,7 @@ export function IntroSplash() {
           </defs>
           <rect width="32" height="32" rx="9" fill="url(#intro-bg)" stroke="#278F76" strokeOpacity="0.5" strokeWidth="0.4" />
           <path d={MARK_PATH} pathLength={1} fill="none" stroke="url(#intro-st)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          <circle className="intro-dot" cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#8FD3C1" />
+          <circle className="intro-dot" cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#E3C27A" />
         </svg>
         <p className="intro-word" aria-label={BRAND}>
           <span className="intro-roo">Roo</span>
@@ -185,7 +186,7 @@ export function HeroLogo() {
         my.set(0);
       }}
     >
-      {/* Halo principal : bleu royal + émeraude */}
+      {/* Halo principal : sarcelle + émeraude */}
       <div aria-hidden="true" className="absolute inset-[8%] translate-x-[8%] -translate-y-[6%] rounded-full bg-royal/25 blur-[80px]" />
       <motion.div
         aria-hidden="true"
@@ -206,7 +207,7 @@ export function HeroLogo() {
           animate={still ? undefined : { rotate: -360 }}
           transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
         >
-          <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-emerald-300 shadow-[0_0_20px_4px_#6FBFAA]" />
+          <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-gold-300 shadow-[0_0_20px_4px_#E3C27A]" />
         </motion.div>
         <motion.div
           className="absolute inset-[32%] rounded-full border border-ivory/10"
@@ -393,10 +394,10 @@ export function BrandScroll() {
   ];
 
   return (
-    <section ref={ref} className="relative h-[260vh] bg-night-900 lg:h-[300vh]" aria-label="Notre signature : Innover, Connecter, Développer">
+    <section ref={ref} className="bg-graphite relative h-[260vh] lg:h-[300vh]" aria-label="Notre signature : Innover, Connecter, Développer">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden pt-16 lg:pt-0">
-        <Aurora className="opacity-60" />
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+        <Contours className="opacity-70" signature={false} />
+        <Aurora className="opacity-50" />
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
           {/* Logo qui se construit au défilement */}
           <div className="relative mx-auto flex aspect-square w-[min(62vw,40vh)] items-center justify-center lg:w-[min(42vw,72vh)]">
@@ -405,8 +406,8 @@ export function BrandScroll() {
             <motion.svg viewBox="-26 -26 84 84" className="relative h-full w-full overflow-visible" style={{ rotate, scale }} aria-hidden="true">
               <defs>
                 <linearGradient id="bs-bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#2C4A94" />
-                  <stop offset="100%" stopColor="#16295A" />
+                  <stop offset="0%" stopColor="#43484D" />
+                  <stop offset="100%" stopColor="#232629" />
                 </linearGradient>
                 <linearGradient id="bs-st" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#B8E3D7" />
@@ -418,7 +419,7 @@ export function BrandScroll() {
               {sats.map((s, i) => (
                 <g key={i}>
                   <motion.line x1="16" y1="16" x2={s.x} y2={s.y} stroke="#6FBFAA" strokeOpacity="0.5" strokeWidth="0.3" style={{ pathLength: links }} />
-                  <motion.circle cx={s.x} cy={s.y} r="2" fill="#6FBFAA" style={{ scale: satellites, opacity: satellites }} />
+                  <motion.circle cx={s.x} cy={s.y} r="2" fill={i % 2 ? "#E3C27A" : "#6FBFAA"} style={{ scale: satellites, opacity: satellites }} />
                 </g>
               ))}
               <rect width="32" height="32" rx="9" fill="url(#bs-bg)" stroke="#278F76" strokeOpacity="0.6" strokeWidth="0.3" />
@@ -432,7 +433,7 @@ export function BrandScroll() {
                 strokeLinejoin="round"
                 style={{ pathLength: draw }}
               />
-              <motion.circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#B8E3D7" style={{ scale: dot, opacity: dot, transformOrigin: `${MARK_DOT.cx}px ${MARK_DOT.cy}px` }} />
+              <motion.circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#E3C27A" style={{ scale: dot, opacity: dot, transformOrigin: `${MARK_DOT.cx}px ${MARK_DOT.cy}px` }} />
             </motion.svg>
           </div>
 

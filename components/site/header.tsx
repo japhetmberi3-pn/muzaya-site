@@ -62,7 +62,7 @@ export function Header() {
             open
               ? "bg-ivory shadow-lift"
               : glass
-                ? "rounded-full bg-night-900/90 shadow-[0_18px_50px_-20px_rgba(10,20,50,0.8)] ring-1 ring-ivory/10 backdrop-blur-xl backdrop-saturate-150"
+                ? "rounded-full bg-night-900/90 shadow-[0_18px_50px_-20px_rgba(15,17,19,0.8)] ring-1 ring-ivory/10 backdrop-blur-xl backdrop-saturate-150"
                 : "bg-transparent"
           }`}
         >
@@ -85,7 +85,7 @@ export function Header() {
                   <motion.span
                     layoutId="nav-dot"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-emerald-300"
+                    className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-gold-300"
                   />
                 )}
               </Link>

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./icons";
 import { FadeIn, WordReveal } from "./motion";
 import { Aurora, Spotlight } from "./fx";
+import { Contours } from "./contours";
 import { solutionStatusLabel } from "@/lib/content";
 import { BRAND, MARK_DOT, MARK_PATH, WORD_GRADIENT } from "@/lib/brand";
 import type { SolutionStatus } from "@/lib/types";
@@ -14,8 +15,8 @@ export function Logo({ light = false, size = "md", tagline = false }: { light?: 
       <svg viewBox="0 0 32 32" className={`${big ? "size-14" : "size-10"} drop-shadow-[0_6px_18px_rgba(39,143,118,0.35)]`} aria-hidden="true">
         <defs>
           <linearGradient id={light ? "mz-logo-bg-l" : "mz-logo-bg-d"} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={light ? "#FBFAF7" : "#2C4A94"} />
-            <stop offset="100%" stopColor={light ? "#ECE8DF" : "#16295A"} />
+            <stop offset="0%" stopColor={light ? "#FBFAF7" : "#43484D"} />
+            <stop offset="100%" stopColor={light ? "#ECE8DF" : "#232629"} />
           </linearGradient>
           <linearGradient id="mz-logo-st" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#6FBFAA" />
@@ -24,14 +25,14 @@ export function Logo({ light = false, size = "md", tagline = false }: { light?: 
         </defs>
         <rect width="32" height="32" rx="9" fill={`url(#${light ? "mz-logo-bg-l" : "mz-logo-bg-d"})`} />
         <path d={MARK_PATH} fill="none" stroke="url(#mz-logo-st)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#8FD3C1" />
+        <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#E3C27A" />
       </svg>
       <span className="flex flex-col leading-none">
         <span className={`font-display font-extrabold tracking-[-0.02em] ${big ? "text-[2.6rem]" : "text-[1.7rem]"}`}>
           <span className="bg-clip-text pr-[0.02em] text-transparent" style={{ backgroundImage: WORD_GRADIENT[light ? "dark" : "light"] }}>
             Roo
           </span>
-          <span className={light ? "text-emerald-300 drop-shadow-[0_0_12px_rgba(111,191,170,0.5)]" : "text-emerald"}>!</span>
+          <span className={light ? "text-gold-300 drop-shadow-[0_0_12px_rgba(227,194,122,0.5)]" : "text-gold"}>!</span>
         </span>
         {tagline && (
           <span className={`mt-1.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.28em] ${light ? "text-emerald-300" : "text-emerald"}`}>
@@ -65,7 +66,7 @@ export function ButtonLink({ href, children, variant = "primary", className = ""
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <p className={`mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] ${light ? "text-emerald-300" : "text-emerald"}`}>
-      <span className="h-px w-6 bg-current" />
+      <span className={`h-px w-6 ${light ? "bg-gold-300" : "bg-gold"}`} />
       {children}
     </p>
   );
@@ -125,9 +126,9 @@ export function PageHero({
   breadcrumb?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-night-900 pb-24 pt-36 text-ivory sm:pt-44">
-      <Aurora className="opacity-70" />
-      <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
+    <section className="bg-graphite relative overflow-hidden pb-24 pt-36 text-ivory sm:pt-44">
+      <Contours />
+      <Aurora className="opacity-40" />
       <Spotlight />
       <svg viewBox="0 0 32 32" className="pointer-events-none absolute -bottom-20 -right-16 size-[22rem] sm:size-[30rem]" aria-hidden="true">
         <defs>
@@ -144,7 +145,7 @@ export function PageHero({
         <FadeIn>
           <Eyebrow light>{eyebrow}</Eyebrow>
         </FadeIn>
-        <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-7xl">
+        <h1 className="font-condensed max-w-4xl text-5xl font-semibold uppercase leading-[1] sm:text-6xl lg:text-[84px]">
           {typeof title === "string" ? <WordReveal text={title} delay={0.1} /> : <FadeIn delay={0.1}>{title}</FadeIn>}
         </h1>
         {text && (

@@ -301,7 +301,7 @@ export function Tilt({ children, className = "" }: { children: ReactNode; classN
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
-  return <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-emerald via-emerald-300 to-emerald" style={{ scaleX }} />;
+  return <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-emerald via-emerald-300 to-gold-300" style={{ scaleX }} />;
 }
 
 /** Élément décoratif qui se déplace légèrement au défilement. */
@@ -393,8 +393,8 @@ export function LogoMark({
     >
       <defs>
         <linearGradient id={bg} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={light ? "#FBFAF7" : "#2C4A94"} />
-          <stop offset="100%" stopColor={light ? "#ECE8DF" : "#16295A"} />
+          <stop offset="0%" stopColor={light ? "#FBFAF7" : "#43484D"} />
+          <stop offset="100%" stopColor={light ? "#ECE8DF" : "#232629"} />
         </linearGradient>
         <linearGradient id={st} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#6FBFAA" />
@@ -426,7 +426,7 @@ export function LogoMark({
         cx={MARK_DOT.cx}
         cy={MARK_DOT.cy}
         r={MARK_DOT.r}
-        fill="#8FD3C1"
+        fill="#E3C27A"
         initial={animateDraw ? { scale: 0, y: -6 } : false}
         animate={{ scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 11, delay: delay + 1.1 }}
@@ -463,7 +463,7 @@ export function AnimatedLogo({ light = false }: { light?: boolean }) {
                 style={grad}
                 className={
                   bang
-                    ? `inline-block ${light ? "text-emerald-300 drop-shadow-[0_0_10px_rgba(111,191,170,0.55)]" : "text-emerald"}`
+                    ? `inline-block ${light ? "text-gold-300 drop-shadow-[0_0_10px_rgba(227,194,122,0.55)]" : "text-gold"}`
                     : "inline-block bg-clip-text text-transparent"
                 }
                 initial={reduce ? false : bang ? { opacity: 0, y: -14, scale: 0.4 } : { opacity: 0, y: 8 }}

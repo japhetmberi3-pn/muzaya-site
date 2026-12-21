@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "linear-gradient(135deg, #2C4A94, #16295A)" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "linear-gradient(135deg, #43484D, #232629)" }}>
         <svg width="180" height="180" viewBox="0 0 32 32">
           <defs>
             <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
@@ -17,7 +17,7 @@ export default function AppleIcon() {
             </linearGradient>
           </defs>
           <path d={MARK_PATH} fill="none" stroke="url(#s)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#8FD3C1" />
+          <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#E3C27A" />
         </svg>
       </div>
     ),
