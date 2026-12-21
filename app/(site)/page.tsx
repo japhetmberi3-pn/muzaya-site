@@ -42,10 +42,10 @@ const promises = [
 ];
 
 export const metadata: Metadata = pageMeta({
-  title: "Roo! — Applications, sites et logiciels au Congo",
+  title: "RoO! — Applications, sites et logiciels au Congo",
   absoluteTitle: true,
   description:
-    "Roo!, entreprise technologique à Brazzaville : applications web et mobiles, sites, logiciels sur mesure, API, cloud et DevOps. Parlons de votre projet.",
+    "RoO!, entreprise technologique à Brazzaville : applications web et mobiles, sites, logiciels sur mesure, API, cloud et DevOps. Parlons de votre projet.",
   path: "/",
 });
 
@@ -247,7 +247,7 @@ export default async function HomePage() {
               >
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald">Développeurs</p>
-                  <h3 className="mt-3 text-lg font-bold">Catalogue API Roo!</h3>
+                  <h3 className="mt-3 text-lg font-bold">Catalogue API RoO!</h3>
                   <p className="mt-2 text-sm text-ink/75">Intégrez nos services à vos applications.</p>
                 </div>
                 <Icon name="arrow" className="mt-6 size-5 text-emerald transition-transform group-hover:translate-x-1.5" />

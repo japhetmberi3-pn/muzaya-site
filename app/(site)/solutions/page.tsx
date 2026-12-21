@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/motion";
 export const metadata: Metadata = pageMeta({
   title: "Nos solutions — ZAYOMA MALL, PharmaConnect, AKI-MUZA",
   description:
-    "Les produits numériques conçus par Roo! pour le commerce, la santé et l'agriculture en Afrique, avec leur statut réel.",
+    "Les produits numériques conçus par RoO! pour le commerce, la santé et l'agriculture en Afrique, avec leur statut réel.",
   path: "/solutions",
 });
 
@@ -17,9 +17,9 @@ export default async function SolutionsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Écosystème Roo!"
+        eyebrow="Écosystème RoO!"
         title="Nos solutions numériques"
-        text="Des produits conçus et développés par Roo! Ils se distinguent des prestations que nous réalisons pour nos clients, présentées dans nos réalisations."
+        text="Des produits conçus et développés par RoO! Ils se distinguent des prestations que nous réalisons pour nos clients, présentées dans nos réalisations."
       />
       <Container className="py-20 sm:py-28">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

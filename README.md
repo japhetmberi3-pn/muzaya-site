@@ -1,6 +1,6 @@
-# Roo! — site officiel
+# RoO! — site officiel
 
-Site institutionnel et commercial de Roo! (Next.js 16, TypeScript, Tailwind CSS 4, Motion).
+Site institutionnel et commercial de RoO! (Next.js 16, TypeScript, Tailwind CSS 4, Motion).
 **Innover • Connecter • Développer**
 
 ## Démarrer
@@ -19,7 +19,7 @@ Il est créé à la première connexion. En production, `SESSION_SECRET`, `ADMIN
 
 | Route | Contenu |
 |---|---|
-| `/` | Hero, expertises, solutions, pourquoi Roo!, à propos, réalisations, actualités, partenariats, contact |
+| `/` | Hero, expertises, solutions, pourquoi RoO!, à propos, réalisations, actualités, partenariats, contact |
 | `/services` | Les 7 domaines d'expertise |
 | `/devops` | Pôle DevOps, Cloud & Infrastructure et ses 4 offres |
 | `/solutions`, `/solutions/[slug]` | ZAYOMA MALL, PharmaConnect, AKI-MUZA, avec leur statut réel |

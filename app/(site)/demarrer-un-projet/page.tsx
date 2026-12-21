@@ -12,7 +12,7 @@ import { budgets, delays, projectTypes } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Démarrer un projet — Demande de devis",
   description:
-    "Confiez votre projet d'application, de site web, de logiciel, d'API ou d'infrastructure à Roo! : une vraie personne vous recontacte, avec une référence de suivi.",
+    "Confiez votre projet d'application, de site web, de logiciel, d'API ou d'infrastructure à RoO! : une vraie personne vous recontacte, avec une référence de suivi.",
   path: "/demarrer-un-projet",
 });
 

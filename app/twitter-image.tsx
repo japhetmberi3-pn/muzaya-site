@@ -1,6 +1,6 @@
 import { ogCard, ogSize } from "@/lib/og";
 
-export const alt = "Roo! — Construire aujourd'hui les solutions numériques de demain";
+export const alt = "RoO! — Construire aujourd'hui les solutions numériques de demain";
 export const size = ogSize;
 export const contentType = "image/png";
 

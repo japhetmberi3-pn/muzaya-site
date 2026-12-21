@@ -12,7 +12,7 @@ const fonts = Promise.all([
   readFile(join(process.cwd(), "assets/fonts/Manrope-500.ttf")),
 ]);
 
-/** Carte de partage aux couleurs Roo! : monogramme, nom, titre de la page. */
+/** Carte de partage aux couleurs RoO! : monogramme, nom, titre de la page. */
 export async function ogCard({ title, kicker }: { title?: string; kicker?: string }) {
   const [extraBold, medium] = await fonts;
   const big = !title;
@@ -48,7 +48,7 @@ export async function ogCard({ title, kicker }: { title?: string; kicker?: strin
             <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#E3C27A" />
           </svg>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: big ? 120 : 64, fontWeight: 800, letterSpacing: -2 }}>
-            <span style={{ backgroundImage: "linear-gradient(90deg, #F5F3EE, #DDEEE8 45%, #8FD3C1)", backgroundClip: "text", color: "transparent" }}>Roo</span>
+            <span style={{ backgroundImage: "linear-gradient(90deg, #F5F3EE, #DDEEE8 45%, #8FD3C1)", backgroundClip: "text", color: "transparent" }}>RoO</span>
             <span style={{ color: "#E3C27A" }}>!</span>
           </div>
         </div>

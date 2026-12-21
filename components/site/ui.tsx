@@ -30,7 +30,7 @@ export function Logo({ light = false, size = "md", tagline = false }: { light?: 
       <span className="flex flex-col leading-none">
         <span className={`font-display font-extrabold tracking-[-0.02em] ${big ? "text-[2.6rem]" : "text-[1.7rem]"}`}>
           <span className="bg-clip-text pr-[0.02em] text-transparent" style={{ backgroundImage: WORD_GRADIENT[light ? "dark" : "light"] }}>
-            Roo
+            RoO
           </span>
           <span className={light ? "text-gold-300 drop-shadow-[0_0_12px_rgba(227,194,122,0.5)]" : "text-gold"}>!</span>
         </span>

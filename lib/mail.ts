@@ -16,7 +16,7 @@ export function salesEmail() {
 }
 
 function fromAddress() {
-  return process.env.MAIL_FROM || "Roo! <no-reply@localhost>";
+  return process.env.MAIL_FROM || "RoO! <no-reply@localhost>";
 }
 
 /** État de la configuration, sans jamais exposer le mot de passe. */
@@ -63,7 +63,7 @@ let warned = false;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Version HTML aux couleurs de Roo! (le texte brut reste envoyé pour les messageries simples). */
+/** Version HTML aux couleurs de RoO! (le texte brut reste envoyé pour les messageries simples). */
 function toHtml(subject: string, text: string) {
   const body = text
     .split(/\n{2,}/)
@@ -78,7 +78,7 @@ function toHtml(subject: string, text: string) {
 <body style="margin:0;background:#f3f2ee;font-family:Arial,Helvetica,sans-serif;color:#2a2d30">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f2ee;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden">
-<tr><td style="background:#33373b;padding:22px 28px;font-size:22px;font-weight:800;color:#f8f7f3">Roo<span style="color:#e3c27a">!</span></td></tr>
+<tr><td style="background:#33373b;padding:22px 28px;font-size:22px;font-weight:800;color:#f8f7f3">RoO<span style="color:#e3c27a">!</span></td></tr>
 <tr><td style="height:3px;background:linear-gradient(90deg,#278f76,#e3c27a)"></td></tr>
 <tr><td style="padding:28px;font-size:15px">${body}</td></tr>
 <tr><td style="padding:18px 28px;background:#f8f7f3;font-size:12px;color:#868c92">${esc(site.name)} · <a href="${esc(site.url)}" style="color:#868c92">${esc(site.url.replace(/^https?:\/\//, ""))}</a></td></tr>

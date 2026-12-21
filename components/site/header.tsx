@@ -66,7 +66,7 @@ export function Header() {
                 : "bg-transparent"
           }`}
         >
-          <Link href="/" onClick={() => setOpen(false)} aria-label="Roo! — accueil">
+          <Link href="/" onClick={() => setOpen(false)} aria-label="RoO! — accueil">
             <AnimatedLogo light={!open} />
           </Link>
 

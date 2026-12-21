@@ -14,7 +14,7 @@ export default function LoginPage() {
         </div>
         <div className="rounded-3xl bg-ivory p-8">
           <h1 className="text-xl font-bold">Back-office</h1>
-          <p className="mt-1 text-sm text-night/60">Espace réservé à l&apos;équipe Roo!</p>
+          <p className="mt-1 text-sm text-night/60">Espace réservé à l&apos;équipe RoO!</p>
           <LoginForm />
           {dev && (
             <p className="mt-6 rounded-lg bg-night/5 p-3 text-xs text-night/60">

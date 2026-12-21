@@ -1,7 +1,7 @@
 import { CONTOUR_VIEWBOX, SIGNATURE_EMERALD, SIGNATURE_GOLD } from "@/lib/contours-data";
 
 /**
- * Fond « carte en relief » de Roo! : des courbes de niveau grises (une image partagée,
+ * Fond « carte en relief » de RoO! : des courbes de niveau grises (une image partagée,
  * mise en cache) et deux lignes signature — émeraude et or — le long desquelles une
  * lueur voyage lentement. Les lignes dérivent à peine ; tout s'arrête si l'utilisateur
  * a demandé moins d'animations.

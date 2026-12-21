@@ -87,7 +87,7 @@ function Consent({ error }: { error?: string }) {
       <label className="flex items-start gap-3 text-sm text-ink/80">
         <input type="checkbox" name="consent" className="mt-1 size-4 accent-emerald" aria-invalid={!!error} />
         <span>
-          J&apos;accepte que Roo! utilise ces informations pour traiter ma demande, conformément à la{" "}
+          J&apos;accepte que RoO! utilise ces informations pour traiter ma demande, conformément à la{" "}
           <Link href="/confidentialite" className="text-emerald underline">
             politique de confidentialité
           </Link>

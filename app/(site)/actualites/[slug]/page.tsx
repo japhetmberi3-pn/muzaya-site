@@ -53,7 +53,7 @@ async function ArticlePageContent({ params }: { params: PageProps<"/actualites/[
     headline: a.title,
     description: a.excerpt,
     datePublished: a.publishedAt,
-    author: { "@type": "Organization", name: a.author || "Roo!" },
+    author: { "@type": "Organization", name: a.author || "RoO!" },
     publisher: { "@id": `${site.url}/#organisation` },
     inLanguage: "fr",
     mainEntityOfPage: url,

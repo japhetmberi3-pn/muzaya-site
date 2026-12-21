@@ -35,7 +35,7 @@ export function IntroSplash() {
           <circle className="intro-dot" cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#E3C27A" />
         </svg>
         <p className="intro-word" aria-label={BRAND}>
-          <span className="intro-roo">Roo</span>
+          <span className="intro-roo">RoO</span>
           <span className="intro-bang">!</span>
         </p>
         <p className="intro-tag">Innover · Connecter · Développer</p>

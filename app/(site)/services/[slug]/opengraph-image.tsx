@@ -1,7 +1,7 @@
 import { ogCard, ogSize } from "@/lib/og";
 import { services } from "@/lib/content";
 
-export const alt = "Service Roo!";
+export const alt = "Service RoO!";
 export const size = ogSize;
 export const contentType = "image/png";
 

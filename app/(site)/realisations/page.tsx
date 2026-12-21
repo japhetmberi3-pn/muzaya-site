@@ -8,7 +8,7 @@ import { PortfolioGrid } from "@/components/site/portfolio";
 export const metadata: Metadata = pageMeta({
   title: "Réalisations, expérience et portfolio",
   description:
-    "Plateformes d'emploi, marketplaces, santé, assurance, éducation, applications mobiles : l'expérience de Roo! par domaine et ses projets en cours.",
+    "Plateformes d'emploi, marketplaces, santé, assurance, éducation, applications mobiles : l'expérience de RoO! par domaine et ses projets en cours.",
   path: "/realisations",
 });
 
@@ -25,7 +25,7 @@ export default async function RealisationsPage() {
         <ExperienceSection heading={false} />
       </Container>
       <Container className="pb-16 sm:pb-24">
-        <SectionHeading eyebrow="Nos produits" title="Les projets Roo! en détail" />
+        <SectionHeading eyebrow="Nos produits" title="Les projets RoO! en détail" />
         <div className="mt-10">
           <PortfolioGrid items={items} />
         </div>

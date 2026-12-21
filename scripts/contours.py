@@ -1,4 +1,4 @@
-"""Génère les lignes « carte en relief » de Roo! (courbes de niveau stylisées).
+"""Génère les lignes « carte en relief » de RoO! (courbes de niveau stylisées).
 
 Sorties :
   - public/contours.svg       : les lignes grises (une image partagée, mise en cache)

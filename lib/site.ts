@@ -14,11 +14,11 @@ function siteUrl() {
 }
 
 export const site = {
-  name: "Roo!",
+  name: "RoO!",
   signature: "Innover • Connecter • Développer",
   slogan: "Construire aujourd'hui les solutions numériques de demain.",
   description:
-    "Roo! conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
+    "RoO! conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
   url: siteUrl(),
   locale: "fr_FR",
   country: "Congo-Brazzaville",

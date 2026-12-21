@@ -363,7 +363,7 @@ export function Scribble({ children, className = "" }: { children: ReactNode; cl
 
 
 /**
- * Monogramme Roo! animé : le « R! » se trace au chargement, le point du « ! »
+ * Monogramme RoO! animé : le « R! » se trace au chargement, le point du « ! »
  * claque à la fin, puis le logo réagit au survol (léger rebond + halo).
  */
 export function LogoMark({
@@ -449,7 +449,7 @@ export function AnimatedLogo({ light = false }: { light?: boolean }) {
         <span className="flex items-baseline font-display text-[1.95rem] font-extrabold tracking-[-0.02em]">
           {letters.map((l, i) => {
             const bang = l === "!";
-            const word = letters.length - 1; // lettres de « Roo » (sans le « ! »)
+            const word = letters.length - 1; // lettres de « RoO » (sans le « ! »)
             const grad = bang
               ? undefined
               : {

@@ -14,11 +14,11 @@ const oswald = Oswald({ variable: "--font-oswald", subsets: ["latin"], weight: [
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Roo! — Entreprise technologique au Congo | Applications, logiciels, API",
-    template: "%s | Roo!",
+    default: "RoO! — Entreprise technologique au Congo | Applications, logiciels, API",
+    template: "%s | RoO!",
   },
   description:
-    "Roo! — entreprise informatique au Congo-Brazzaville : développement web et mobile, logiciels sur mesure, API, cloud et DevOps. Innover • Connecter • Développer.",
+    "RoO! — entreprise informatique au Congo-Brazzaville : développement web et mobile, logiciels sur mesure, API, cloud et DevOps. Innover • Connecter • Développer.",
   keywords: [
     "entreprise informatique Congo",
     "développement web Congo",
@@ -29,16 +29,16 @@ export const metadata: Metadata = {
     "solutions numériques pour entreprises",
     "DevOps Brazzaville",
   ],
-  applicationName: "Roo!",
+  applicationName: "RoO!",
   openGraph: {
     type: "website",
     locale: site.locale,
-    siteName: "Roo!",
-    title: "Roo! — Innover • Connecter • Développer",
+    siteName: "RoO!",
+    title: "RoO! — Innover • Connecter • Développer",
     url: "/",
     description: site.description,
   },
-  twitter: { card: "summary_large_image", title: "Roo!", description: site.description },
+  twitter: { card: "summary_large_image", title: "RoO!", description: site.description },
   robots: { index: true, follow: true },
 };
 

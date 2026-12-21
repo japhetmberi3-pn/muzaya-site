@@ -10,7 +10,7 @@ import { Reveal } from "@/components/site/motion";
 export const metadata: Metadata = pageMeta({
   title: "À propos — Notre histoire et nos valeurs",
   description:
-    "Histoire, vision, mission et valeurs de Roo!, entreprise technologique de Brazzaville engagée pour le développement numérique africain.",
+    "Histoire, vision, mission et valeurs de RoO!, entreprise technologique de Brazzaville engagée pour le développement numérique africain.",
   path: "/a-propos",
 });
 
@@ -27,7 +27,7 @@ export default async function AboutPage() {
 
       <Container className="grid gap-14 py-20 sm:py-28 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
-          <SectionHeading eyebrow="Notre histoire" title="Pourquoi Roo! existe" />
+          <SectionHeading eyebrow="Notre histoire" title="Pourquoi RoO! existe" />
         </Reveal>
         <Reveal delay={0.08}>
           <p className="text-lg leading-relaxed text-ink/85">{t.history}</p>
@@ -69,7 +69,7 @@ export default async function AboutPage() {
 
       <section className="bg-ivory-200/60 py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="Équipe" title="Les femmes et les hommes de Roo!" />
+          <SectionHeading eyebrow="Équipe" title="Les femmes et les hommes de RoO!" />
           {team.length === 0 ? (
             <p className="mt-8 max-w-2xl rounded-3xl bg-white p-8 text-ink/75 shadow-soft">
               La présentation de l&apos;équipe dirigeante et de l&apos;équipe technique sera publiée prochainement, avec les profils validés par leurs titulaires.

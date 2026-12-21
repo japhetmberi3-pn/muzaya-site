@@ -9,10 +9,10 @@ export function clampDescription(text: string, max = 158) {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—-]+$/, "")}…`;
 }
 
-const DEFAULT_OG = { url: "/opengraph-image", width: 1200, height: 630, alt: "Roo! — Construire aujourd'hui les solutions numériques de demain" };
+const DEFAULT_OG = { url: "/opengraph-image", width: 1200, height: 630, alt: "RoO! — Construire aujourd'hui les solutions numériques de demain" };
 
 type PageMetaInput = {
-  /** Titre de la page (le gabarit ajoute « | Roo! »). */
+  /** Titre de la page (le gabarit ajoute « | RoO! »). */
   title: string;
   description: string;
   /** Chemin de la page, ex. "/services" : sert à la canonique et à og:url. */
@@ -24,7 +24,7 @@ type PageMetaInput = {
   tags?: string[];
   /** Image de partage spécifique (sinon l'image générée de la page ou du site). */
   image?: string;
-  /** Titre complet sans le gabarit « | Roo! » (page d'accueil). */
+  /** Titre complet sans le gabarit « | RoO! » (page d'accueil). */
   absoluteTitle?: boolean;
   /** La page a son propre fichier opengraph-image : ne pas imposer l'image du site. */
   ownImage?: boolean;
@@ -48,7 +48,7 @@ export function pageMeta({
   ownImage,
 }: PageMetaInput): Metadata {
   const desc = clampDescription(description);
-  // Le nom figure déjà dans le titre (« Roo! lance… ») : pas de « | Roo! » en double.
+  // Le nom figure déjà dans le titre (« RoO! lance… ») : pas de « | RoO! » en double.
   const absolute = absoluteTitle || title.includes(site.name);
   const social = socialTitle ?? (absolute ? title : `${title} | ${site.name}`);
   // Image de la page si fournie, sinon la carte du site (app/opengraph-image.tsx) ;

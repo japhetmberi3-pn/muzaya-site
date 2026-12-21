@@ -96,13 +96,13 @@ export function Footer() {
       </Container>
       <div aria-hidden="true" className="pointer-events-none relative select-none overflow-hidden">
         <p className="-mb-[0.18em] bg-gradient-to-b from-emerald-300/50 via-emerald/20 to-transparent bg-clip-text text-center font-display text-[34vw] font-extrabold leading-none tracking-[-0.03em] text-transparent lg:text-[26rem]">
-          Roo!
+          RoO!
         </p>
       </div>
       <div className="relative border-t border-ivory/10 bg-night-900">
         <Container className="flex flex-col gap-3 py-6 text-xs text-ivory/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CurrentYear /> Roo! Tous droits réservés.
+            © <CurrentYear /> RoO! Tous droits réservés.
           </p>
           <ul className="flex flex-wrap gap-5">
             <li>

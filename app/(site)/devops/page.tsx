@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/motion";
 export const metadata: Metadata = pageMeta({
   title: "DevOps, cloud et infrastructure au Congo",
   description:
-    "Docker, Kubernetes, CI/CD, Terraform, supervision et maintenance : Roo! met en place et fait vivre l'infrastructure de vos applications, en toute sécurité.",
+    "Docker, Kubernetes, CI/CD, Terraform, supervision et maintenance : RoO! met en place et fait vivre l'infrastructure de vos applications, en toute sécurité.",
   path: "/devops",
 });
 
@@ -33,7 +33,7 @@ export default function DevopsPage() {
           <SectionHeading
             eyebrow="Services DevOps"
             title="Sept domaines maîtrisés"
-            text="Roo! ne vend pas uniquement le développement d'une application : nous pouvons aussi prendre en charge son infrastructure, son automatisation, sa surveillance et sa maintenance."
+            text="RoO! ne vend pas uniquement le développement d'une application : nous pouvons aussi prendre en charge son infrastructure, son automatisation, sa surveillance et sa maintenance."
           />
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {devopsDomains.map((d, i) => (

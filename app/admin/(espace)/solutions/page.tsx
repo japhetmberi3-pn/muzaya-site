@@ -13,7 +13,7 @@ export default async function SolutionsAdmin({ searchParams }: PageProps<"/admin
   return (
     <>
       <Flash ok={sp.ok} />
-      <PageTitle title="Solutions" text="Produits de l'écosystème Roo! N'indiquez « Disponible » que pour un produit réellement commercialisé." action={<LinkButton href="/admin/solutions/nouveau">Ajouter une solution</LinkButton>} />
+      <PageTitle title="Solutions" text="Produits de l'écosystème RoO! N'indiquez « Disponible » que pour un produit réellement commercialisé." action={<LinkButton href="/admin/solutions/nouveau">Ajouter une solution</LinkButton>} />
       <Card className="divide-y divide-night/10 p-0">
         {[...solutions].sort((a, b) => a.order - b.order).map((s) => (
           <Link key={s.slug} href={`/admin/solutions/${s.slug}`} className="flex flex-wrap items-center gap-3 px-6 py-4 hover:bg-ivory-50">

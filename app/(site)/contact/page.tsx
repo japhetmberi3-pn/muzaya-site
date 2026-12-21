@@ -10,7 +10,7 @@ import { ContactForm } from "@/components/site/forms";
 export const metadata: Metadata = pageMeta({
   title: "Contact et partenariats",
   description:
-    "Contactez Roo! à Brazzaville pour un projet, une demande commerciale, un partenariat ou une simple question. Une vraie personne de l'équipe vous répond.",
+    "Contactez RoO! à Brazzaville pour un projet, une demande commerciale, un partenariat ou une simple question. Une vraie personne de l'équipe vous répond.",
   path: "/contact",
 });
 

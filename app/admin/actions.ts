@@ -237,7 +237,7 @@ export async function saveRealisation(form: FormData) {
       screenshots: lines(form, "screenshots"),
       results: str(form, "results", 2000),
       status: form.get("status") === "livre" ? "livre" : "en-cours",
-      client: str(form, "client", 120) || "Roo!",
+      client: str(form, "client", 120) || "RoO!",
       published: bool(form, "published"),
     };
     if (existing) Object.assign(existing, data);
@@ -383,7 +383,7 @@ export async function sendTestMail(form: FormData) {
     await verifySmtp();
     const r = await sendMail({
       to,
-      subject: "Test d'envoi — Roo!",
+      subject: "Test d'envoi — RoO!",
       text: `Bonjour,\n\nCet e-mail de test confirme que le site ${site.url} peut envoyer des e-mails.\n\nSi vous le lisez dans votre boîte de réception (et pas dans les spams), tout est en ordre.\n\nEnvoyé par ${user.email} depuis l'espace admin.`,
     });
     if (r.via === "smtp") target = `/admin/emails?ok=smtp&to=${encodeURIComponent(to)}`;

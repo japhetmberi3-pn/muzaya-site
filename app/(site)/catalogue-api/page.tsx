@@ -8,7 +8,7 @@ import { ButtonLink, CheckList, Container, PageHero } from "@/components/site/ui
 export const metadata: Metadata = pageMeta({
   title: "Catalogue API — Intégrez nos services",
   description:
-    "Les API publiques et commerciales de Roo! : fonctionnalités, documentation, conditions d'accès et tarifs, pour connecter vos applications.",
+    "Les API publiques et commerciales de RoO! : fonctionnalités, documentation, conditions d'accès et tarifs, pour connecter vos applications.",
   path: "/catalogue-api",
 });
 
@@ -16,7 +16,7 @@ export default async function ApiCatalogPage() {
   const apis = await getApis();
   return (
     <>
-      <PageHero eyebrow="Développeurs & intégrateurs" title="Catalogue API Roo!" text="Connectez vos applications aux services de l'écosystème Roo!" />
+      <PageHero eyebrow="Développeurs & intégrateurs" title="Catalogue API RoO!" text="Connectez vos applications aux services de l'écosystème RoO!" />
       <Container className="py-16 sm:py-24">
         {apis.length === 0 ? (
           <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
@@ -34,7 +34,7 @@ export default async function ApiCatalogPage() {
             </div>
             <div className="rounded-3xl bg-night p-8 text-ivory sm:p-12">
               <h2 className="text-xl font-bold">Besoin d&apos;une API dès maintenant ?</h2>
-              <p className="mt-3 text-ivory/70">Roo! conçoit et intègre des API sur mesure :</p>
+              <p className="mt-3 text-ivory/70">RoO! conçoit et intègre des API sur mesure :</p>
               <div className="mt-6">
                 <CheckList light items={["API REST et services backend", "Intégration de paiements", "Authentification", "Synchronisation de plateformes"]} />
               </div>
