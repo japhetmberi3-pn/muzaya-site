@@ -7,6 +7,8 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { backupDb, DATA_DIR, log, mutateDb, readDb } from "@/lib/db";
 import { CONTENT_TAG } from "@/lib/data";
+import { explainMailError, sendMail, verifySmtp } from "@/lib/mail";
+import { site } from "@/lib/site";
 import {
   clearSession,
   ensureBootstrapAdmin,
@@ -368,4 +370,26 @@ export async function runBackup() {
   const name = await backupDb();
   await mutateDb((db) => log(db, user.email, "Sauvegarde créée", name));
   redirect("/admin/journal?ok=1");
+}
+
+// ---- E-mails ----------------------------------------------------------------
+
+export async function sendTestMail(form: FormData) {
+  const user = await requireUser("logs");
+  const to = String(form.get("to") ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) redirect("/admin/emails?err=adresse");
+  let target = "/admin/emails?ok=outbox";
+  try {
+    await verifySmtp();
+    const r = await sendMail({
+      to,
+      subject: "Test d'envoi — Roo!",
+      text: `Bonjour,\n\nCet e-mail de test confirme que le site ${site.url} peut envoyer des e-mails.\n\nSi vous le lisez dans votre boîte de réception (et pas dans les spams), tout est en ordre.\n\nEnvoyé par ${user.email} depuis l'espace admin.`,
+    });
+    if (r.via === "smtp") target = `/admin/emails?ok=smtp&to=${encodeURIComponent(to)}`;
+    await mutateDb((db) => log(db, user.email, "E-mail de test", `${to} (${r.via})`));
+  } catch (e) {
+    target = `/admin/emails?err=smtp&detail=${encodeURIComponent(explainMailError(e))}`;
+  }
+  redirect(target);
 }

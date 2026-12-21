@@ -15,6 +15,7 @@ const items: { href: string; label: string; perm?: Permission; group: string }[]
   { href: "/admin/realisations", label: "Réalisations", perm: "realisations", group: "Produits" },
   { href: "/admin/api", label: "Catalogue API", perm: "apis", group: "Produits" },
   { href: "/admin/utilisateurs", label: "Utilisateurs", perm: "users", group: "Administration" },
+  { href: "/admin/emails", label: "E-mails", perm: "logs", group: "Administration" },
   { href: "/admin/journal", label: "Journal & sauvegardes", perm: "logs", group: "Administration" },
 ];
 
