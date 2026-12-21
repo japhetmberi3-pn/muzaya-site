@@ -525,3 +525,11 @@ export const homeFaq: { q: string; a: string }[] = [
     a: "Nous restons à vos côtés : maintenance, supervision, sauvegardes et nouvelles fonctionnalités, selon vos besoins.",
   },
 ];
+
+/**
+ * Plateformes réellement développées par l'équipe (comptées une fois chacune, apps liées comprises) :
+ * recrutement, marketplace multi-vendeurs, pharmacies (site, espace officine, back-office, livreur),
+ * réseau social mobile, CRM d'assurance, API de centralisation de leads, gestion scolaire, boutique PrestaShop.
+ * Mettre à jour ce nombre quand un nouveau projet est livré.
+ */
+export const PLATFORMS_BUILT = 8;

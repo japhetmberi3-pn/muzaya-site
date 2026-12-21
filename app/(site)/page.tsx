@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { MARK_DOT, MARK_PATH } from "@/lib/brand";
-import { getArticles, getRealisations, getSolutions, getTexts } from "@/lib/data";
-import { homeFaq, process, serviceHref, services, values } from "@/lib/content";
+import { getSolutions, getTexts } from "@/lib/data";
+import { PLATFORMS_BUILT, experiences, homeFaq, process, serviceHref, services } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/site/ui";
 import {
   DrawLine,
   FadeIn,
   Magnetic,
-  Parallax,
   Reveal,
   Scribble,
   Stagger,
@@ -18,7 +17,7 @@ import {
   Tilt,
   WordReveal,
 } from "@/components/site/motion";
-import { ArticleCard, SolutionCard } from "@/components/site/cards";
+import { SolutionCard } from "@/components/site/cards";
 import { ExperienceSection } from "@/components/site/experience";
 import { Faq } from "@/components/site/faq";
 import { Contours } from "@/components/site/contours";
@@ -51,7 +50,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function HomePage() {
-  const [texts, solutions, realisations, articles] = await Promise.all([getTexts(), getSolutions(), getRealisations(), getArticles()]);
+  const [texts, solutions] = await Promise.all([getTexts(), getSolutions()]);
 
   return (
     <>
@@ -62,7 +61,7 @@ export default async function HomePage() {
         <Contours />
         <Aurora className="opacity-40" />
         <Spotlight />
-        <Container className="relative grid items-center gap-10 pb-24 pt-32 sm:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-28">
+        <Container className="relative grid items-center gap-10 pb-24 pt-32 sm:pt-40 lg:grid-cols-[1.3fr_1fr] lg:gap-6 lg:pb-28">
           <div>
             <FadeIn afterIntro>
               <p className="mb-7 inline-flex items-center gap-2.5 rounded-full bg-ivory/5 py-1.5 pl-1.5 pr-4 text-xs font-medium text-ivory/85 ring-1 ring-ivory/15 backdrop-blur">
@@ -70,12 +69,17 @@ export default async function HomePage() {
                 Basés à Brazzaville · au service de l&apos;Afrique
               </p>
             </FadeIn>
-            <h1 className="font-condensed text-[3.1rem] font-semibold uppercase leading-[0.98] tracking-[-0.005em] sm:text-7xl lg:text-[80px]">
-              <WordReveal text={texts.heroTitle} delay={0.1} afterIntro highlight={["numériques", "demain"]} />
+            <h1 className="font-condensed text-[2.75rem] font-semibold uppercase leading-[0.98] tracking-[-0.005em] sm:text-6xl lg:text-[66px]">
+              <WordReveal text={texts.heroTitle} delay={0.1} afterIntro highlight={["logiciels", "brazzaville"]} />
             </h1>
-            <FadeIn delay={0.55} afterIntro>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-ivory/70">{texts.heroText}</p>
-            </FadeIn>
+            {texts.heroTagline && (
+              <FadeIn delay={0.5} afterIntro>
+                <p className="mt-6 flex items-center gap-3 font-display text-lg font-semibold text-gold-300 sm:text-xl">
+                  <span aria-hidden="true" className="h-px w-8 bg-gold-300/70" />
+                  {texts.heroTagline}
+                </p>
+              </FadeIn>
+            )}
             <FadeIn delay={0.75} afterIntro className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Magnetic>
                 <ButtonLink href="/demarrer-un-projet" className="px-7 py-4 text-base">
@@ -89,11 +93,11 @@ export default async function HomePage() {
               </Magnetic>
             </FadeIn>
             <FadeIn delay={0.95} afterIntro>
-              <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-ivory/10 pt-8">
+              <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-ivory/10 pt-8">
                 {[
+                  { n: PLATFORMS_BUILT, l: "plateformes développées" },
+                  { n: experiences.length, l: "domaines d'expérience" },
                   { n: services.length, l: "expertises" },
-                  { n: solutions.length, l: "produits maison" },
-                  { n: process.length, l: "étapes claires" },
                 ].map((s) => (
                   <div key={s.l}>
                     <dt className="sr-only">{s.l}</dt>
@@ -128,12 +132,13 @@ export default async function HomePage() {
           <Reveal from="right">
             <Eyebrow>Avant tout, des personnes</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight sm:text-5xl">
-              Derrière chaque écran, une équipe qui <Scribble>vous ressemble</Scribble>.
+              Un partenaire technique, et une équipe qui <Scribble>vous ressemble</Scribble>.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-ink/80">
               Nous sommes une équipe d&apos;ingénieurs, de designers et de passionnés du numérique, installée à Brazzaville. Nous connaissons
               les réalités du terrain : connexion parfois capricieuse, paiement mobile, clients pressés. Alors nous construisons des outils
-              simples, robustes, et qui servent vraiment.
+              simples, robustes, et qui servent vraiment. Nous concevons, développons, déployons et faisons évoluer vos solutions, avec
+              des engagements clairs et tenus.
             </p>
             <ButtonLink href="/a-propos" variant="ghost" className="-ml-6 mt-6">
               Faire connaissance <Icon name="arrow" className="size-4" />
@@ -164,6 +169,28 @@ export default async function HomePage() {
               </StaggerItem>
             ))}
           </Stagger>
+        </Container>
+        <Container>
+          <Reveal className="mt-20">
+            <div className="relative overflow-hidden rounded-[2rem] bg-white p-8 shadow-soft sm:p-12">
+              <h3 className="text-center text-2xl font-bold">Comment on avance ensemble</h3>
+              <p className="mx-auto mt-2 max-w-lg text-center text-sm text-ink/70">Cinq étapes simples, et vous êtes associé à chacune d&apos;elles.</p>
+              <div className="relative mt-12">
+                <DrawLine className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-emerald/0 via-emerald/50 to-emerald/0 md:block" />
+                <Stagger as="ol" className="relative grid gap-8 md:grid-cols-5" gap={0.15}>
+                  {process.map((p) => (
+                    <StaggerItem as="li" key={p.step} className="relative">
+                      <span className="relative z-10 flex size-12 items-center justify-center rounded-full bg-night font-display text-sm font-extrabold text-emerald-300 ring-8 ring-white">
+                        {p.step}
+                      </span>
+                      <h4 className="mt-5 font-bold">{p.title}</h4>
+                      <p className="mt-1.5 text-sm text-ink/70">{p.text}</p>
+                    </StaggerItem>
+                  ))}
+                </Stagger>
+              </div>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
@@ -233,6 +260,13 @@ export default async function HomePage() {
       {/* Signature de marque, racontée au défilement */}
       <BrandScroll />
 
+      {/* Expérience terrain par domaine */}
+      <section className="py-24 sm:py-32">
+        <Container>
+          <ExperienceSection />
+        </Container>
+      </section>
+
       {/* Solutions */}
       <section className="relative overflow-hidden bg-night py-24 text-ivory sm:py-32">
         <Aurora className="opacity-40" />
@@ -248,7 +282,7 @@ export default async function HomePage() {
                   Des produits pensés ici, <span className="text-shine">pour les gens d&apos;ici</span>
                 </>
               }
-              text="Commerce, santé, agriculture : nous construisons nos propres plateformes. Chaque produit affiche son statut réel, sans promesse en l'air."
+              text="Commerce, santé, agriculture : nous construisons aussi nos propres plateformes, en ce moment même. Chaque produit affiche son statut réel, sans promesse en l'air."
             />
           </Reveal>
           <Stagger className="mt-14 grid gap-6 md:grid-cols-3" gap={0.1}>
@@ -270,162 +304,6 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* Pourquoi Roo! + méthode */}
-      <section className="py-24 sm:py-32">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              center
-              eyebrow="Pourquoi Roo! ?"
-              title="Un partenaire technique, pas seulement une agence"
-              text="Nous concevons, développons, déployons et faisons évoluer vos solutions, avec des engagements clairs et tenus."
-            />
-          </Reveal>
-          <Stagger className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" gap={0.08}>
-            {values.map((v) => (
-              <StaggerItem key={v.title}>
-                <div className="group flex gap-5">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-night text-emerald-300 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-6">
-                    <Icon name={v.icon} className="size-5" />
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold">{v.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/75">{v.text}</p>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <Reveal className="mt-24">
-            <div className="relative overflow-hidden rounded-[2rem] bg-white p-8 shadow-soft sm:p-12">
-              <h3 className="text-center text-2xl font-bold">Comment on avance ensemble</h3>
-              <p className="mx-auto mt-2 max-w-lg text-center text-sm text-ink/70">Cinq étapes simples, et vous êtes associé à chacune d&apos;elles.</p>
-              <div className="relative mt-12">
-                <DrawLine className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-emerald/0 via-emerald/50 to-emerald/0 md:block" />
-                <Stagger as="ol" className="relative grid gap-8 md:grid-cols-5" gap={0.15}>
-                  {process.map((p) => (
-                    <StaggerItem as="li" key={p.step} className="relative">
-                      <span className="relative z-10 flex size-12 items-center justify-center rounded-full bg-night font-display text-sm font-extrabold text-emerald-300 ring-8 ring-white">
-                        {p.step}
-                      </span>
-                      <h4 className="mt-5 font-bold">{p.title}</h4>
-                      <p className="mt-1.5 text-sm text-ink/70">{p.text}</p>
-                    </StaggerItem>
-                  ))}
-                </Stagger>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* À propos */}
-      <section className="bg-ivory-200/60 py-24 sm:py-32">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
-          <Reveal from="right">
-            <SectionHeading eyebrow="Qui sommes-nous" title="Transformer vos idées en solutions concrètes" />
-            <p className="mt-6 text-lg leading-relaxed text-ink/80">{texts.aboutShort}</p>
-            <ButtonLink href="/a-propos" className="mt-8">
-              Découvrir Roo! <Icon name="arrow" className="size-4" />
-            </ButtonLink>
-          </Reveal>
-          <Stagger className="grid gap-4 sm:grid-cols-2" gap={0.12}>
-            <StaggerItem className="sm:row-span-2">
-              <div className="relative h-full overflow-hidden rounded-3xl bg-night p-8 text-ivory">
-                <svg viewBox="0 0 32 32" className="absolute -bottom-8 -right-8 size-40 opacity-10" aria-hidden="true">
-                  <path d={MARK_PATH} fill="none" stroke="#6FBFAA" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#6FBFAA" />
-                </svg>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">Vision</p>
-                <p className="relative mt-4 font-display text-xl font-semibold leading-snug">{texts.vision}</p>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="h-full rounded-3xl bg-white p-8 shadow-soft">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald">Mission</p>
-                <p className="mt-4 leading-relaxed text-ink/85">{texts.mission}</p>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="h-full rounded-3xl bg-emerald p-8 text-white">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Notre promesse</p>
-                <p className="mt-4 font-display text-lg font-semibold">De l&apos;idée à la production, de la production à l&apos;évolution.</p>
-              </div>
-            </StaggerItem>
-          </Stagger>
-        </Container>
-      </section>
-
-      {/* Expérience terrain par domaine */}
-      <section className="py-24 sm:py-32">
-        <Container>
-          <ExperienceSection />
-        </Container>
-      </section>
-
-      {/* Réalisations */}
-      <section className="pb-24 sm:pb-32">
-        <Container>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal>
-              <SectionHeading eyebrow="Nos produits" title="Ce que nous construisons en ce moment" text="Nos propres produits, en cours de développement. Le statut affiché est toujours le statut réel." />
-            </Reveal>
-            <ButtonLink href="/realisations" variant="ghost" className="self-start md:self-auto">
-              Voir le portfolio <Icon name="arrow" className="size-4" />
-            </ButtonLink>
-          </div>
-          <Stagger className="mt-12 divide-y divide-night/10 overflow-hidden rounded-3xl bg-white shadow-soft" gap={0.08}>
-            {realisations.slice(0, 4).map((r) => (
-              <StaggerItem key={r.slug}>
-                <Link
-                  href={`/realisations/${r.slug}`}
-                  className="group relative flex flex-col gap-3 p-6 transition-colors hover:bg-ivory-50 sm:flex-row sm:items-center sm:gap-8 sm:p-8"
-                >
-                  <span className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-emerald transition-transform duration-300 group-hover:scale-y-100" />
-                  <span className="w-32 shrink-0 text-sm text-ink/60">{r.sector}</span>
-                  <span className="flex-1">
-                    <span className="block text-lg font-bold transition-colors group-hover:text-emerald">{r.name}</span>
-                    <span className="mt-1 block text-sm text-ink/70">{r.summary}</span>
-                  </span>
-                  <span
-                    className={`self-start rounded-full px-3 py-1 text-xs font-semibold sm:self-auto ${
-                      r.status === "livre" ? "bg-emerald text-white" : "bg-emerald/10 text-emerald-700"
-                    }`}
-                  >
-                    {r.status === "livre" ? "Livré" : "En cours"}
-                  </span>
-                  <Icon name="arrow" className="hidden size-5 text-night/30 transition group-hover:translate-x-1 group-hover:text-emerald sm:block" />
-                </Link>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </Container>
-      </section>
-
-      {/* Actualités */}
-      {articles.length > 0 && (
-        <section className="pb-24 sm:pb-32">
-          <Container>
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <Reveal>
-                <SectionHeading eyebrow="Actualités" title="Les dernières nouvelles de Roo!" />
-              </Reveal>
-              <ButtonLink href="/actualites" variant="ghost" className="self-start md:self-auto">
-                Toutes les actualités <Icon name="arrow" className="size-4" />
-              </ButtonLink>
-            </div>
-            <Stagger className="mt-12 grid gap-6 md:grid-cols-3" gap={0.1}>
-              {articles.slice(0, 3).map((a) => (
-                <StaggerItem key={a.slug}>
-                  <ArticleCard a={a} />
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </Container>
-        </section>
-      )}
-
       {/* Questions fréquentes */}
       <section className="bg-ivory-200/60 py-24 sm:py-32">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
@@ -441,37 +319,6 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={0.1}>
             <Faq items={homeFaq} />
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Partenariats */}
-      <section className="py-24 sm:py-32">
-        <Container>
-          <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-700 to-emerald p-10 text-white sm:p-16">
-              <div className="bg-grid absolute inset-0 opacity-50" />
-              <Parallax className="absolute -right-10 -top-10" amount={30}>
-                <svg viewBox="0 0 32 32" className="size-72 opacity-15" aria-hidden="true">
-                  <path d={MARK_PATH} fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="#FFFFFF" />
-                </svg>
-              </Parallax>
-              <div className="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
-                <div>
-                  <Eyebrow light>Partenariats</Eyebrow>
-                  <h2 className="text-3xl font-bold sm:text-4xl">Construisons ensemble le numérique africain</h2>
-                  <p className="mt-4 max-w-xl text-white/80">{texts.partnershipText}</p>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-                  <Magnetic>
-                    <ButtonLink href="/contact?objet=partenariat" variant="light">
-                      Proposer un partenariat <Icon name="arrow" className="size-4" />
-                    </ButtonLink>
-                  </Magnetic>
-                </div>
-              </div>
-            </div>
           </Reveal>
         </Container>
       </section>
@@ -509,6 +356,13 @@ export default async function HomePage() {
                 </ButtonLink>
               </Magnetic>
             </div>
+            <p className="mx-auto mt-10 max-w-xl text-sm text-ivory/55">
+              Entreprise, institution, startup ou investisseur ?{" "}
+              <Link href="/contact?objet=partenariat" className="font-semibold text-gold-300 underline-offset-4 hover:underline">
+                Proposez-nous un partenariat
+              </Link>
+              .
+            </p>
           </Reveal>
         </Container>
       </section>

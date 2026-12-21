@@ -69,17 +69,7 @@ async function RealisationPageContent({ params }: { params: PageProps<"/realisat
           <Eyebrow>Solution apportée</Eyebrow>
           <p className="leading-relaxed text-ink/85">{r.solution}</p>
         </div>
-        <div className="rounded-3xl bg-white p-8 shadow-soft">
-          <Eyebrow>Technologies</Eyebrow>
-          <div className="flex flex-wrap gap-2">
-            {r.technologies.map((t) => (
-              <span key={t} className="rounded-lg bg-ivory px-3 py-1.5 text-sm font-medium">
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="rounded-3xl bg-white p-8 shadow-soft">
+        <div className="rounded-3xl bg-white p-8 shadow-soft lg:col-span-2">
           <Eyebrow>Résultats</Eyebrow>
           <p className="leading-relaxed text-ink/85">{r.results || "Les résultats mesurables seront publiés lorsqu'ils seront disponibles."}</p>
         </div>

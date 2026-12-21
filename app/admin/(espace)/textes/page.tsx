@@ -8,7 +8,7 @@ export const metadata = { title: "Textes des pages" };
 
 const fields: { key: keyof Texts; label: string; page: string; rows: number }[] = [
   { key: "heroTitle", label: "Titre principal (hero)", page: "Accueil", rows: 2 },
-  { key: "heroText", label: "Description du hero", page: "Accueil", rows: 3 },
+  { key: "heroTagline", label: "Accroche sous le titre (hero)", page: "Accueil", rows: 2 },
   { key: "aboutShort", label: "Présentation courte", page: "Accueil / À propos", rows: 4 },
   { key: "partnershipText", label: "Texte partenariats", page: "Accueil / À propos", rows: 3 },
   { key: "history", label: "Historique", page: "À propos", rows: 5 },

@@ -7,7 +7,8 @@ export function seedDatabase(): Database {
   const now = new Date().toISOString();
   return {
     texts: {
-      heroTitle: "Construire aujourd'hui les solutions numériques de demain.",
+      heroTitle: "Vos applications, sites et logiciels, construits à Brazzaville.",
+      heroTagline: "Construire aujourd'hui les solutions numériques de demain.",
       heroText:
         "Roo! conçoit et développe des solutions technologiques innovantes pour accompagner les entreprises, les organisations et les entrepreneurs dans leur transformation numérique.",
       aboutShort:

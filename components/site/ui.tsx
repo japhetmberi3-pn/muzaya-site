@@ -175,8 +175,26 @@ export function CheckList({ items, light = false }: { items: string[]; light?: b
 
 export function ScreenshotPlaceholder({ name }: { name: string }) {
   return (
-    <div className="bg-grid-dark flex aspect-[16/10] items-center justify-center rounded-2xl border border-dashed border-night/20 bg-ivory-50">
-      <p className="px-6 text-center text-sm text-ink/60">Captures d&apos;écran de {name} publiées prochainement.</p>
+    <div className="bg-graphite relative flex aspect-[16/10] flex-col items-center justify-center overflow-hidden rounded-[2rem] px-6 text-center text-ivory sm:aspect-[21/9]">
+      <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-emerald/20 blur-3xl" aria-hidden="true" />
+      <div className="relative grid w-full max-w-md grid-cols-3 gap-3 opacity-60" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-20 rounded-xl border border-dashed border-ivory/25 bg-ivory/[0.03] sm:h-28">
+            <div className="mx-3 mt-3 h-2 w-1/2 rounded-full bg-ivory/15" />
+            <div className="mx-3 mt-2 h-2 w-3/4 rounded-full bg-ivory/10" />
+          </div>
+        ))}
+      </div>
+      <p className="relative mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">En cours de conception</p>
+      <p className="relative mt-3 max-w-md text-sm leading-relaxed text-ivory/75">
+        Les premiers écrans de {name} seront publiés ici dès la première version testable.
+      </p>
+      <Link
+        href="/contact"
+        className="relative mt-5 text-sm font-semibold text-emerald-300 underline-offset-4 hover:underline"
+      >
+        Être tenu informé
+      </Link>
     </div>
   );
 }

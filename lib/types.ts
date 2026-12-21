@@ -122,6 +122,8 @@ export type LogEntry = { at: string; actor: string; action: string; detail: stri
 
 export type Texts = {
   heroTitle: string;
+  /** Accroche affichée sous le titre principal. */
+  heroTagline?: string;
   heroText: string;
   aboutShort: string;
   history: string;
