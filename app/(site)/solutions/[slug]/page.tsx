@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { breadcrumbLd, ldJson, pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSolution, getSolutions } from "@/lib/data";
 import { solutionStatusLabel } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
+import { ScreenGallery } from "@/components/site/frames";
 import { ButtonLink, CheckList, Container, Eyebrow, PageShell, ScreenshotPlaceholder, StatusBadge } from "@/components/site/ui";
 import { Reveal } from "@/components/site/motion";
 
@@ -105,13 +105,7 @@ async function SolutionPageContent({ params }: { params: PageProps<"/solutions/[
         <Reveal className="lg:col-span-3">
           <Eyebrow>Captures d&apos;écran</Eyebrow>
           {s.screenshots.length ? (
-            <div className="grid gap-4 md:grid-cols-2">
-              {s.screenshots.map((src) => (
-                <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white shadow-soft">
-                  <Image src={src} alt={`Capture d'écran de ${s.name}`} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
-                </div>
-              ))}
-            </div>
+            <ScreenGallery name={s.name} screenshots={s.screenshots} />
           ) : (
             <ScreenshotPlaceholder name={s.name} />
           )}

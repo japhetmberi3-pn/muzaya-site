@@ -3,6 +3,7 @@ import { Icon } from "./icons";
 import { SectionHeading } from "./ui";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 import { SpotCard } from "./fx";
+import { ExperienceShowcase } from "./showcase";
 
 /** Expérience terrain par domaine (sans citer les noms des projets). */
 export function ExperienceSection({ heading = true }: { heading?: boolean }) {
@@ -18,7 +19,11 @@ export function ExperienceSection({ heading = true }: { heading?: boolean }) {
         </Reveal>
       )}
 
-      <Stagger className={`grid gap-6 lg:grid-cols-2 ${heading ? "mt-14" : ""}`} gap={0.1}>
+      <Reveal className={heading ? "mt-14" : ""}>
+        <ExperienceShowcase />
+      </Reveal>
+
+      <Stagger className="mt-10 grid gap-6 lg:grid-cols-2" gap={0.1}>
         {experiences.map((e, i) => {
           const dark = i === 0 || i === 3 || i === 4; // alternance en zigzag sur la grille 2 colonnes
           return (

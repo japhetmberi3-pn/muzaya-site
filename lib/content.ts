@@ -366,12 +366,16 @@ export const solutionStatusLabel = {
  * Expérience terrain, par domaine. Tiré des projets réellement développés par l'équipe ;
  * les noms des projets ne sont volontairement pas cités.
  */
+export type Shot = { src: string; alt: string };
+
 export type Experience = {
   icon: IconName;
   domain: string;
   pitch: string;
   features: string[];
   stack: string[];
+  /** Captures réelles (noms et logos des projets masqués). */
+  shots?: { kind: "web" | "mobile"; label: string; main: Shot; second: Shot };
 };
 
 export const experiences: Experience[] = [
@@ -388,6 +392,12 @@ export const experiences: Experience[] = [
       "Référencement avancé : une page par ville et par secteur",
     ],
     stack: ["Laravel", "Next.js", "TypeScript", "MySQL"],
+    shots: {
+      kind: "web",
+      label: "Emploi",
+      main: { src: "/experience/emploi-tableau-de-bord.webp", alt: "Tableau de bord recruteur : offres publiées, en modération et candidatures" },
+      second: { src: "/experience/emploi-accueil.webp", alt: "Page d'accueil d'une plateforme d'emploi avec recherche par métier et par ville" },
+    },
   },
   {
     icon: "cart",
@@ -402,6 +412,12 @@ export const experiences: Experience[] = [
       "Modules PrestaShop développés sur mesure",
     ],
     stack: ["Next.js", "Laravel", "PrestaShop", "MySQL"],
+    shots: {
+      kind: "web",
+      label: "Commerce",
+      main: { src: "/experience/commerce-espace-vendeur.webp", alt: "Espace vendeur d'une marketplace : produits, commandes, chiffre d'affaires et graphiques" },
+      second: { src: "/experience/commerce-accueil.webp", alt: "Accueil d'une marketplace multi-vendeurs avec produits mis en avant" },
+    },
   },
   {
     icon: "health",
@@ -416,6 +432,12 @@ export const experiences: Experience[] = [
       "Application web installable, utilisable hors connexion",
     ],
     stack: ["Next.js", "Laravel", "TanStack Query", "MySQL"],
+    shots: {
+      kind: "web",
+      label: "Santé",
+      main: { src: "/experience/sante-espace-pharmacie.webp", alt: "Espace pharmacie : caisse, demandes, ordonnances, stocks et chiffre d'affaires" },
+      second: { src: "/experience/sante-back-office.webp", alt: "Back-office d'une plateforme de pharmacies : indicateurs et graphiques mensuels" },
+    },
   },
   {
     icon: "umbrella",
@@ -444,6 +466,12 @@ export const experiences: Experience[] = [
       "Mode économie de données activé par défaut",
     ],
     stack: ["React Native", "Expo", "Laravel", "TypeScript"],
+    shots: {
+      kind: "mobile",
+      label: "Mobile",
+      main: { src: "/experience/mobile-fil.webp", alt: "Application mobile : fil vidéo vertical avec réactions et contact" },
+      second: { src: "/experience/mobile-messages.webp", alt: "Application mobile : messagerie avec conversations et collaborations" },
+    },
   },
   {
     icon: "school",

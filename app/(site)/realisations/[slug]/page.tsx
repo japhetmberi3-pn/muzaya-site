@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { breadcrumbLd, ldJson, pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRealisation, getRealisations } from "@/lib/data";
 import { portfolioCategories } from "@/lib/content";
 import { Icon } from "@/components/site/icons";
+import { ScreenGallery } from "@/components/site/frames";
 import { ButtonLink, Container, Eyebrow, PageShell, ScreenshotPlaceholder } from "@/components/site/ui";
 
 export async function generateStaticParams() {
@@ -86,13 +86,7 @@ async function RealisationPageContent({ params }: { params: PageProps<"/realisat
         <div className="lg:col-span-2">
           <Eyebrow>Captures d&apos;écran</Eyebrow>
           {r.screenshots.length ? (
-            <div className="grid gap-4 md:grid-cols-2">
-              {r.screenshots.map((src) => (
-                <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white shadow-soft">
-                  <Image src={src} alt={`Capture d'écran de ${r.name}`} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
-                </div>
-              ))}
-            </div>
+            <ScreenGallery name={r.name} screenshots={r.screenshots} />
           ) : (
             <ScreenshotPlaceholder name={r.name} />
           )}
